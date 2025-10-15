@@ -1,0 +1,204 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  PROJECT     :   PSK/BAWAG GEOS - DATENPOOL                                  
+ !                                                                              
+ !  FILE        :   TWGSDE02                                                    
+ !                                                                              
+ !  DESCRIPTION :   GEOS DEFAULTS                                               
+ !                                                                              
+ !  AUTHOR      :   W.BALLAUER                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          MODIFICATION HISTORY                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  12.11.01    :   CREATION                                                    
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+                                                                                
+ /*******************************************************************/          
+ /***  GEOS DOMAIN DEFAULTS                                       ***/          
+ /*******************************************************************/          
+                                                                                
+ DCL 1 TAB_DOMAIN_VALUES,                                                       
+                                                                                
+ %DECLARE SHORT_MAXIMUM ENTRY;                                                  
+ %SHORT_MAXIMUM : PROCEDURE RETURNS ( CHAR );                                   
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_SHORT.DOMAIN_MAXIMUM' );               
+ %END SHORT_MAXIMUM;                                                            
+ %DECLARE SHORT_MINIMUM ENTRY;                                                  
+ %SHORT_MINIMUM : PROCEDURE RETURNS ( CHAR );                                   
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_SHORT.DOMAIN_MINIMUM' );               
+ %END SHORT_MINIMUM;                                                            
+ %DECLARE SHORT_DEFAULT ENTRY;                                                  
+ %SHORT_DEFAULT : PROCEDURE RETURNS ( CHAR );                                   
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_SHORT.DOMAIN_DEFAULT' );               
+ %END SHORT_DEFAULT;                                                            
+     5 DOMAIN_TYPE_SHORT,                                                       
+       10 DOMAIN_MAXIMUM BIN FIXED ( 15 ) INIT ( 32767 ),                       
+       10 DOMAIN_MINIMUM BIN FIXED ( 15 ) INIT (-32768 ),                       
+       10 DOMAIN_DEFAULT BIN FIXED ( 15 ) INIT (-32768 ),                       
+                                                                                
+ %DECLARE LONG_MAXIMUM ENTRY;                                                   
+ %LONG_MAXIMUM : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_LONG.DOMAIN_MAXIMUM' );                
+ %END LONG_MAXIMUM;                                                             
+ %DECLARE LONG_MINIMUM ENTRY;                                                   
+ %LONG_MINIMUM : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_LONG.DOMAIN_MINIMUM' );                
+ %END LONG_MINIMUM;                                                             
+ %DECLARE LONG_DEFAULT ENTRY;                                                   
+ %LONG_DEFAULT : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_LONG.DOMAIN_DEFAULT' );                
+ %END LONG_DEFAULT;                                                             
+     5 DOMAIN_TYPE_LONG ,                                                       
+       10 DOMAIN_MAXIMUM BIN FIXED ( 31 ) INIT ( 2147483647),                   
+       10 DOMAIN_MINIMUM BIN FIXED ( 31 ) INIT (-2147483648),                   
+       10 DOMAIN_DEFAULT BIN FIXED ( 31 ) INIT (-2147483648),                   
+                                                                                
+ %DECLARE DOUBLE_MAXIMUM ENTRY;                                                 
+ %DOUBLE_MAXIMUM : PROCEDURE RETURNS ( CHAR );                                  
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_DOUBLE.DOMAIN_MAXIMUM' );              
+ %END DOUBLE_MAXIMUM;                                                           
+ %DECLARE DOUBLE_MINIMUM ENTRY;                                                 
+ %DOUBLE_MINIMUM : PROCEDURE RETURNS ( CHAR );                                  
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_DOUBLE.DOMAIN_MINIMUM' );              
+ %END DOUBLE_MINIMUM;                                                           
+ %DECLARE DOUBLE_DEFAULT ENTRY;                                                 
+ %DOUBLE_DEFAULT : PROCEDURE RETURNS ( CHAR );                                  
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_DOUBLE.DOMAIN_DEFAULT' );              
+ %END DOUBLE_DEFAULT;                                                           
+     5 DOMAIN_TYPE_DOUBLE,                                                      
+       10 DOMAIN_MAXIMUM BIN FLOAT ( 53 ) INIT ( 1E20 ),                        
+       10 DOMAIN_MINIMUM BIN FLOAT ( 53 ) INIT (-1E20 ),                        
+       10 DOMAIN_DEFAULT BIN FLOAT ( 53 ) INIT (-1E20 ),                        
+                                                                                
+ %DECLARE TIME_MAXIMUM ENTRY;                                                   
+ %TIME_MAXIMUM : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_TIME.DOMAIN_MAXIMUM' );                
+ %END TIME_MAXIMUM;                                                             
+ %DECLARE TIME_MINIMUM ENTRY;                                                   
+ %TIME_MINIMUM : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_TIME.DOMAIN_MINIMUM' );                
+ %END TIME_MINIMUM;                                                             
+ %DECLARE TIME_DEFAULT ENTRY;                                                   
+ %TIME_DEFAULT : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_TIME.DOMAIN_DEFAULT' );                
+ %END TIME_DEFAULT;                                                             
+     5 DOMAIN_TYPE_TIME  ,                                                      
+       10 DOMAIN_MAXIMUM CHAR      (  8 ) INIT ('23.59.59'),                    
+       10 DOMAIN_MINIMUM CHAR      (  8 ) INIT ('00.00.00'),                    
+       10 DOMAIN_DEFAULT CHAR      (  8 ) INIT ('00.00.01'),                    
+                                                                                
+ %DECLARE DATE_MAXIMUM ENTRY;                                                   
+ %DATE_MAXIMUM : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_DATE.DOMAIN_MAXIMUM' );                
+ %END DATE_MAXIMUM;                                                             
+ %DECLARE DATE_MINIMUM ENTRY;                                                   
+ %DATE_MINIMUM : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_DATE.DOMAIN_MINIMUM' );                
+ %END DATE_MINIMUM;                                                             
+ %DECLARE DATE_DEFAULT ENTRY;                                                   
+ %DATE_DEFAULT : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_DATE.DOMAIN_DEFAULT' );                
+ %END DATE_DEFAULT;                                                             
+     5 DOMAIN_TYPE_DATE  ,                                                      
+       10 DOMAIN_MAXIMUM CHAR      ( 10 ) INIT ('2800-12-31'),                  
+       10 DOMAIN_MINIMUM CHAR      ( 10 ) INIT ('1800-01-01'),                  
+       10 DOMAIN_DEFAULT CHAR      ( 10 ) INIT ('1800-01-01'),                  
+                                                                                
+ %DECLARE DATETIME_MAXIMUM ENTRY;                                               
+ %DATETIME_MAXIMUM : PROCEDURE RETURNS ( CHAR );                                
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_DATETIME.DOMAIN_MAXIMUM' );            
+ %END DATETIME_MAXIMUM;                                                         
+ %DECLARE DATETIME_MINIMUM ENTRY;                                               
+ %DATETIME_MINIMUM : PROCEDURE RETURNS ( CHAR );                                
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_DATETIME.DOMAIN_MINIMUM' );            
+ %END DATETIME_MINIMUM;                                                         
+ %DECLARE DATETIME_DEFAULT ENTRY;                                               
+ %DATETIME_DEFAULT : PROCEDURE RETURNS ( CHAR );                                
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_DATETIME.DOMAIN_DEFAULT' );            
+ %END DATETIME_DEFAULT;                                                         
+     5 DOMAIN_TYPE_DATETIME,                                                    
+       10 DOMAIN_MAXIMUM CHAR      ( 26 )                                       
+                         INIT ('2800-12-31-23.59.59.000000'),                   
+       10 DOMAIN_MINIMUM CHAR      ( 26 )                                       
+                         INIT ('1800-01-01-00.00.00.000000'),                   
+       10 DOMAIN_DEFAULT CHAR      ( 26 )                                       
+                         INIT ('1800-01-01-00.00.00.000000'),                   
+                                                                                
+ %DECLARE CHAR_MAXIMUM ENTRY;                                                   
+ %CHAR_MAXIMUM : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_CHAR.DOMAIN_MAXIMUM' );                
+ %END CHAR_MAXIMUM;                                                             
+ %DECLARE CHAR_MINIMUM ENTRY;                                                   
+ %CHAR_MINIMUM : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_CHAR.DOMAIN_MINIMUM' );                
+ %END CHAR_MINIMUM;                                                             
+ %DECLARE CHAR_DEFAULT ENTRY;                                                   
+ %CHAR_DEFAULT : PROCEDURE RETURNS ( CHAR );                                    
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_CHAR.DOMAIN_DEFAULT' );                
+ %END CHAR_DEFAULT;                                                             
+     5 DOMAIN_TYPE_CHAR    ,                                                    
+       10 DOMAIN_MAXIMUM CHAR      (  1 ) INIT (' ' ),                          
+       10 DOMAIN_MINIMUM CHAR      (  1 ) INIT (' ' ),                          
+       10 DOMAIN_DEFAULT CHAR      (  1 ) INIT (' ' ),                          
+                                                                                
+ %DECLARE STRING_MAXIMUM ENTRY;                                                 
+ %STRING_MAXIMUM : PROCEDURE RETURNS ( CHAR   );                                
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_STRING.DOMAIN_MAXIMUM' );              
+ %END STRING_MAXIMUM;                                                           
+ %DECLARE STRING_MINIMUM ENTRY;                                                 
+ %STRING_MINIMUM : PROCEDURE RETURNS ( CHAR   );                                
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_STRING.DOMAIN_MINIMUM' );              
+ %END STRING_MINIMUM;                                                           
+ %DECLARE STRING_DEFAULT ENTRY;                                                 
+ %STRING_DEFAULT : PROCEDURE RETURNS ( CHAR   );                                
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_STRING.DOMAIN_DEFAULT' );              
+ %END STRING_DEFAULT;                                                           
+     5 DOMAIN_TYPE_STRING  ,                                                    
+       10 DOMAIN_MAXIMUM CHAR      (  1 ) INIT (' ' ),                          
+       10 DOMAIN_MINIMUM CHAR      (  1 ) INIT (' ' ),                          
+       10 DOMAIN_DEFAULT CHAR      (  1 ) INIT (' ' ),                          
+                                                                                
+ %DECLARE KEY_MAXIMUM ENTRY;                                                    
+ %KEY_MAXIMUM : PROCEDURE RETURNS ( CHAR   );                                   
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_KEY.DOMAIN_MAXIMUM' );                 
+ %END KEY_MAXIMUM;                                                              
+ %DECLARE KEY_MINIMUM ENTRY;                                                    
+ %KEY_MINIMUM : PROCEDURE RETURNS ( CHAR   );                                   
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_KEY.DOMAIN_MINIMUM' );                 
+ %END KEY_MINIMUM;                                                              
+ %DECLARE KEY_DEFAULT ENTRY;                                                    
+ %KEY_DEFAULT : PROCEDURE RETURNS ( CHAR   );                                   
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_KEY.DOMAIN_DEFAULT' );                 
+ %END KEY_DEFAULT;                                                              
+     5 DOMAIN_TYPE_KEY     ,                                                    
+       10 DOMAIN_MAXIMUM CHAR      (  1 ) INIT (' ' ),                          
+       10 DOMAIN_MINIMUM CHAR      (  1 ) INIT (' ' ),                          
+       10 DOMAIN_DEFAULT CHAR      (  1 ) INIT (' ' ),                          
+                                                                                
+ %DECLARE SURROGAT_MAXIMUM ENTRY;                                               
+ %SURROGAT_MAXIMUM : PROCEDURE RETURNS ( CHAR   );                              
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_SURROGAT.DOMAIN_MAXIMUM' );            
+ %END SURROGAT_MAXIMUM;                                                         
+ %DECLARE SURROGAT_MINIMUM ENTRY;                                               
+ %SURROGAT_MINIMUM : PROCEDURE RETURNS ( CHAR   );                              
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_SURROGAT.DOMAIN_MINIMUM' );            
+ %END SURROGAT_MINIMUM;                                                         
+ %DECLARE SURROGAT_DEFAULT ENTRY;                                               
+ %SURROGAT_DEFAULT : PROCEDURE RETURNS ( CHAR   );                              
+ RETURN ( 'TAB_DOMAIN_VALUES.DOMAIN_TYPE_SURROGAT.DOMAIN_DEFAULT' );            
+ %END SURROGAT_DEFAULT;                                                         
+     5 DOMAIN_TYPE_SURROGAT,                                                    
+       10 DOMAIN_MAXIMUM CHAR      (  1 ) INIT (' ' ),                          
+       10 DOMAIN_MINIMUM CHAR      (  1 ) INIT (' ' ),                          
+       10 DOMAIN_DEFAULT CHAR      (  1 ) INIT (' ' );                          
+                                                                                

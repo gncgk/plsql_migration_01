@@ -1,0 +1,20 @@
+ /*********************************************************************/WGDCKURS
+ /* PLI DECLARATION FOR TABLE TGEO08.WGD1KURS                         */WGDCKURS
+ /*********************************************************************/WGDCKURS
+      5 KURS_ID  CHAR(16),                                              WGDCKURS
+      5 HIST_TST_BIS  CHAR(26),                                         WGDCKURS
+      5 HIST_TST_AB  CHAR(26),                                          WGDCKURS
+      5 NOTRG_ID CHAR(16),                                              WGDCKURS
+      5 WVSPA_ID CHAR(16),                                              WGDCKURS
+      5 DATUM    CHAR(26),                                              WGDCKURS
+      5 KURS     BIN FLOAT(53),                                         WGDCKURS
+      5 KURS_SYSSTATUS  BIN FIXED(15),                                  WGDCKURS
+      5 KURS_DELKEY  BIN FIXED(15),                                     WGDCKURS
+      5 KURSART  CHAR(4),                                               WGDCKURS
+      5 KURSTYP  CHAR(4),                                               WGDCKURS
+      5 KURSABSCHLAG  CHAR(4),                                          WGDCKURS
+      5 TERMINKURS_DATUM  CHAR(10),                                     WGDCKURS
+      5 KZ_PFLEGE  CHAR(1)                                              WGDCKURS
+ /*********************************************************************/WGDCKURS
+ /* THE NUMBER OF COLUMNS DESCRIBED BY THIS DECLARATION IS 14         */WGDCKURS
+ /*********************************************************************/WGDCKURS

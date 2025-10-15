@@ -1,0 +1,31 @@
+ /*********************************************************************/        
+ /* PDDCM  TABLE(IG20.WGS1STGE)                                       */        
+ /*        LIBRARY(CMDE.DWGD.#000007.PLD(WGS4STGE))                   */        
+ /*        ACTION(REPLACE)                                            */        
+ /*        LANGUAGE(PLI)                                              */        
+ /*        STRUCTURE(WGS4STGE)                                        */        
+ /*        APOST                                                      */        
+ /*        LABEL(YES)                                                 */        
+ /* ... IS THE DCLGEN COMMAND THAT MADE THE FOLLOWING STATEMENTS      */        
+ /*********************************************************************/        
+           EXEC SQL DECLARE  WGS4STGE       TABLE                               
+           ( VIEWNAME                       CHAR(18) NOT NULL,                  
+             MANDANT                        CHAR(8) NOT NULL,                   
+             RUNTYP                         CHAR(1) NOT NULL,                   
+             RUNTIME                        TIMESTAMP NOT NULL,                 
+             MIN_TIMESTAMP                  TIMESTAMP NOT NULL,                 
+             MAX_TIMESTAMP                  TIMESTAMP NOT NULL                  
+           ) ;                                                                  
+ /*********************************************************************/        
+ /* PLI DECLARATION FOR TABLE IG20.WGS1STGE                           */        
+ /*********************************************************************/        
+ DCL 1 WGS4STGE,                                                                
+      5 VIEWNAME CHAR(18),                                                      
+      5 MANDANT  CHAR(8),                                                       
+      5 RUNTYP   CHAR(1),                                                       
+      5 RUNTIME  CHAR(26),                                                      
+      5 MIN_TIMESTAMP  CHAR(26),                                                
+      5 MAX_TIMESTAMP  CHAR(26);                                                
+ /*********************************************************************/        
+ /* THE NUMBER OF COLUMNS DESCRIBED BY THIS DECLARATION IS 6          */        
+ /*********************************************************************/        

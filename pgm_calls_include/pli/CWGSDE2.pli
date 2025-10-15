@@ -1,0 +1,201 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  Project     :   PSK/BAWAG - Datenpool                                       
+ !                                                                              
+ !  File        :   CWGSDE2                                                     
+ !                                                                              
+ !  Description :   Entry declarations and IO-structures                        
+ !                                                                              
+ !  Author      :   W.Ballauer                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          Modification History                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  07.11.01    :   Erstellung                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+ %DCL WCGSDE2_GET_VERSION   CHAR;                                               
+ %WCGSDE2_GET_VERSION   = 'WTGEVER';                                            
+                                                                                
+ DCL                                                                            
+     WCGSDE2_GET_VERSION   EXTERNAL ENTRY                                       
+                           RETURNS ( CHAR ( 255 ) VAR );                        
+                                                                                
+ %DCL WCGSDE2_GET_QUERYNO_PLANTAB CHAR;                                         
+ %WCGSDE2_GET_QUERYNO_PLANTAB = 'WTQUPLA';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDE2_GET_QUERYNO_PLANTAB EXTERNAL ENTRY                                 
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDE2_PREPARE_EXECUTE     CHAR;                                         
+ %WCGSDE2_PREPARE_EXECUTE     = 'WTPREXE';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDE2_PREPARE_EXECUTE     EXTERNAL ENTRY                                 
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDE2_READ_TST_TABLE CHAR;                                              
+ %WCGSDE2_READ_TST_TABLE = 'WTSTREA';                                           
+                                                                                
+ DCL                                                                            
+     WCGSDE2_READ_TST_TABLE EXTERNAL ENTRY                                      
+                             RETURNS ( BIN FIXED (31) );                        
+                                                                                
+ %DCL WCGSDE2_INSERT_TST_TABLE CHAR;                                            
+ %WCGSDE2_INSERT_TST_TABLE = 'WTSTINS';                                         
+                                                                                
+ DCL                                                                            
+     WCGSDE2_INSERT_TST_TABLE EXTERNAL ENTRY                                    
+                               RETURNS ( BIN FIXED (31) );                      
+                                                                                
+ %DCL WCGSDE2_STRAT_OPEN CHAR;                                                  
+ %WCGSDE2_STRAT_OPEN = 'WSTRAOP';                                               
+                                                                                
+ DCL                                                                            
+     WCGSDE2_STRAT_OPEN     EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+ %DCL WCGSDE2_STRAT_FETCH CHAR;                                                 
+ %WCGSDE2_STRAT_FETCH = 'WSTRAFE';                                              
+                                                                                
+                                                                                
+ DCL                                                                            
+     WCGSDE2_STRAT_FETCH    EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDE2_STRAT_CLOSE CHAR;                                                 
+ %WCGSDE2_STRAT_CLOSE = 'WSTRACL';                                              
+                                                                                
+ DCL                                                                            
+    WCGSDE2_STRAT_CLOSE     EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDE2_COMMITWORK    CHAR;                                               
+ %WCGSDE2_COMMITWORK    = 'WCOMMIT';                                            
+                                                                                
+ DCL                                                                            
+    WCGSDE2_COMMITWORK      EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDE2_ROLLBACKWORK    CHAR;                                             
+ %WCGSDE2_ROLLBACKWORK    = 'WRBACK';                                           
+                                                                                
+ DCL                                                                            
+    WCGSDE2_ROLLBACKWORK    EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDE2_PREPARE_STMT    CHAR;                                             
+ %WCGSDE2_PREPARE_STMT    = 'WPSTMT';                                           
+                                                                                
+ DCL                                                                            
+    WCGSDE2_PREPARE_STMT    EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+ %DCL WCGSDE2_PREPARE_STMT_UL           CHAR;                                   
+ %WCGSDE2_PREPARE_STMT_UL           = 'WPSTMU';                                 
+                                                                                
+ DCL                                                                            
+    WCGSDE2_PREPARE_STMT_UL           EXTERNAL ENTRY                            
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDE2_EXECUTE_STMT    CHAR;                                             
+ %WCGSDE2_EXECUTE_STMT    = 'WESTMT';                                           
+                                                                                
+ DCL                                                                            
+    WCGSDE2_EXECUTE_STMT    EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDE2_DESCRIBE_STMT    CHAR;                                            
+ %WCGSDE2_DESCRIBE_STMT    = 'WDSTMT';                                          
+                                                                                
+ DCL                                                                            
+    WCGSDE2_DESCRIBE_STMT   EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+ %DCL WCGSDE2_DESCRIBE_STMT_UL           CHAR;                                  
+ %WCGSDE2_DESCRIBE_STMT_UL           = 'WDSTMU';                                
+                                                                                
+ DCL                                                                            
+    WCGSDE2_DESCRIBE_STMT_UL          EXTERNAL ENTRY                            
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDE2_OPEN_STMT    CHAR;                                                
+ %WCGSDE2_OPEN_STMT    = 'WOSTMT';                                              
+                                                                                
+ DCL                                                                            
+    WCGSDE2_OPEN_STMT       EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDE2_FETCH_STMT    CHAR;                                               
+ %WCGSDE2_FETCH_STMT    = 'WFSTMT';                                             
+                                                                                
+ DCL                                                                            
+   WCGSDE2_FETCH_STMT       EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDE2_CLOSE_STMT    CHAR;                                               
+ %WCGSDE2_CLOSE_STMT    = 'WCSTMT';                                             
+                                                                                
+ DCL                                                                            
+   WCGSDE2_CLOSE_STMT       EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+ %DCL WCGSDE2_OPEN_STMT_UL           CHAR;                                      
+ %WCGSDE2_OPEN_STMT_UL           = 'WOSTMU';                                    
+                                                                                
+ DCL                                                                            
+    WCGSDE2_OPEN_STMT_UL              EXTERNAL ENTRY                            
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDE2_FETCH_STMT_UL           CHAR;                                     
+ %WCGSDE2_FETCH_STMT_UL           = 'WFSTMU';                                   
+                                                                                
+ DCL                                                                            
+   WCGSDE2_FETCH_STMT_UL              EXTERNAL ENTRY                            
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDE2_CLOSE_STMT_UL           CHAR;                                     
+ %WCGSDE2_CLOSE_STMT_UL           = 'WCSTMU';                                   
+                                                                                
+ DCL                                                                            
+   WCGSDE2_CLOSE_STMT_UL              EXTERNAL ENTRY                            
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+ %DCL WCGSDE2_OPENDB2       CHAR;                                               
+ %WCGSDE2_OPENDB2       = 'WODB2';                                              
+                                                                                
+ DCL                                                                            
+   WCGSDE2_OPENDB2          EXTERNAL ENTRY;                                     
+                                                                                
+ %DCL WCGSDE2_CLOSEDB2       CHAR;                                              
+ %WCGSDE2_CLOSEDB2      = 'WCDB2';                                              
+                                                                                
+ DCL                                                                            
+   WCGSDE2_CLOSEDB2         EXTERNAL ENTRY;                                     
+                                                                                
+ %DCL WCGSDE2_GETSQLMESSAGE       CHAR;                                         
+ %WCGSDE2_GETSQLMESSAGE= 'WGMESS';                                              
+                                                                                
+ DCL WCGSDE2_GETSQLMESSAGE EXTERNAL ENTRY                                       
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                

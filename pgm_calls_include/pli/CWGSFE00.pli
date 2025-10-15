@@ -1,0 +1,90 @@
+0/*********************************************************************/CWGDFE00
+ /* LÄNGE=623                                                         */CWGDFE00
+ /*                     C O P Y   C W G D F E 0 0                     */CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*         PARAMETERLEISTE WCGDFE00 - FEHLERPROTOKOLLIERUNG          */CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*********************************************************************/CWGDFE00
+ /* W. KIRISITS / 26.02.2002 / DWGD: GEOS DATENPOOL.                  */CWGDFE00
+ /*-------------------------------------------------------------------*/CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ DCL 1   WGDFE00              ALIGNED  ,/* PARAMETERLEISTE WCGDFE00   */**000001
+ /*                                                                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*--------------------  ÜBERGABEFELDER FÜR DB2  ---------------------*/CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ 15      GDFED2CA  POINTER,             /* ADRESSE SQLCA              */**000001
+ 15      GDFED2CO  BIN  (031)   FIXED,  /* SQLCODE                    */**000005
+ 15      GSFED2ZU  CHAR (018),          /* DB2-ZUGRIFF                */        
+ /*                                                                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*--------------------  ÜBERGABEFELDER FÜR CICS  --------------------*/CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ 15      GDFECIFN  CHAR (002),          /* EIBFN-CODE                 */**000009
+ 15      GDFECIRC  CHAR (006),          /* EIBRCODE                   */**000011
+ /*                                                                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*-------------------  ALLGEMEINE ÜBERGABEFELDER  -------------------*/CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ 15      GDFEMAND  CHAR (008),          /* MANDANT                    */**000017
+ 15      GDFEPROG  CHAR (008),          /* PROGRAMMNAME               */**000025
+ 15      GDFEKENN  CHAR (008),          /* KENNUNG (PROZESS-ID ODER   */**000033
+                                        /* USER-ID)                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ 15      GDFESEV   CHAR (001),          /* SEVERITY                   */**000041
+                                        /* 'I' - INFORMATION          */CWGDFE00
+                                        /* 'W' - WARNING              */CWGDFE00
+                                        /* 'E' - ERROR                */CWGDFE00
+                                        /* 'S' - SEVERE               */CWGDFE00
+ /*                                                                   */CWGDFE00
+ 15      GDFECODE  CHAR (005),          /* FEHLERCODE                 */**000042
+ 15      GDFEPAR1  CHAR (080),          /* PARAMETER 1                */**000047
+ 15      GDFEPAR2  CHAR (080),          /* PARAMETER 1                */**000127
+ 15      GDFEPAR3  CHAR (080),          /* PARAMETER 1                */**000207
+ 15      GDFEPAR4  CHAR (080),          /* PARAMETER 1                */**000287
+ /*                                                                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*------------------------  EMPFANGSFELDER  -------------------------*/CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ 15      GDFETEXT  CHAR (255),          /* FEHLERTEXT                 */**000367
+ /*                                                                   */CWGDFE00
+ 15      GDFERC    PIC '(002)9' ;       /* RETURNCODE                 */**000622
+                                        /* '0' - IN ORDNUNG           */CWGDFE00
+                                        /* '4' - WARNING              */CWGDFE00
+                                        /* '8' - ERROR                */CWGDFE00
+                                        /* '16' - SEVERITY            */CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*                                                                   */CWGDFE00
+ /*********************************************************************/CWGDFE00
+                                                                                
+ DCL WCGSFE00_ENV CHAR ( 9 ) INIT ( 'ENV=BATCH' );                              
+                                                                                
+ DCL WCGSFE00 ENTRY                                                             
+              (                                                                 
+                CHAR (9),                                                       
+                1       ALIGNED,                                                
+                15      POINTER,                                                
+                15      BIN  (031)   FIXED,                                     
+                15      CHAR (018),                                             
+                15      CHAR (002),                                             
+                15      CHAR (006),                                             
+                15      CHAR (008),                                             
+                15      CHAR (008),                                             
+                15      CHAR (008),                                             
+                15      CHAR (001),                                             
+                15      CHAR (005),                                             
+                15      CHAR (080),                                             
+                15      CHAR (080),                                             
+                15      CHAR (080),                                             
+                15      CHAR (080),                                             
+                15      CHAR (255),                                             
+                15      PIC '(002)9'                                            
+              )                                                                 
+              OPTIONS (COBOL);                                                  
+                                                                                

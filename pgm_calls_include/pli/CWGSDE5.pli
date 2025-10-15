@@ -1,0 +1,131 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  PROJECT     :   PSK/BAWAG GEOS - DATENPOOL                                  
+ !                                                                              
+ !  FILE        :   CWGSDE5                                                     
+ !                                                                              
+ !  DESCRIPTION :   FUNCTION FOR GEOS PACKED DATA PARSING                       
+ !                                                                              
+ !  AUTHOR      :   W.BALLAUER                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          Modification History                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  06.06.02    :   CREATION                                                    
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+ /*******************************************************************/          
+ /***  ENTRIES IN WCGSDE5                                         ***/          
+ /*******************************************************************/          
+                                                                                
+ %DECLARE PU_VERSION CHAR;                                                      
+ %PU_VERSION = '''0.99''';                                                      
+                                                                                
+ %DCL WCGSDE5_GEOSCOMM              CHAR;                                       
+ %WCGSDE5_GEOSCOMM              = 'WCGSDE5';                                    
+                                                                                
+ DCL WCGSDE5_GEOSCOMM              EXTERNAL                                     
+                                   ENTRY (PTR)                                  
+                                   RETURNS ( BINARY FIXED ( 15 ) );             
+                                                                                
+ /* ENTRYCODES FOR WCGSDE5_GEOSCOMM */                                          
+                                                                                
+ %DECLARE $EC_GEOSCOMMVERSION       FIXED;                                      
+ %$EC_GEOSCOMMVERSION       = 1;                                                
+                                                                                
+ %DECLARE $EC_GEOSCOMMINIT     FIXED;                                           
+ %$EC_GEOSCOMMINIT          = 2;                                                
+                                                                                
+ %DECLARE $EC_GEOSCOMMREADHEADER FIXED;                                         
+ %$EC_GEOSCOMMREADHEADER    = 3;                                                
+                                                                                
+ %DECLARE $EC_GEOSCOMMNEXTSTRUCTURE FIXED;                                      
+ %$EC_GEOSCOMMNEXTSTRUCTURE = 4;                                                
+                                                                                
+ %DECLARE $EC_GEOSCOMMNEXTFIELD     FIXED;                                      
+ %$EC_GEOSCOMMNEXTFIELD     = 5;                                                
+                                                                                
+ %DECLARE $EC_GEOSCOMMFREE          FIXED;                                      
+ %$EC_GEOSCOMMFREE          = 6;                                                
+                                                                                
+ %DECLARE $EC_GEOSFREEDATA          FIXED;                                      
+ %$EC_GEOSFREEDATA          = 8;                                                
+                                                                                
+ %DECLARE $EC_GEOSCOMMINIT4PACK FIXED;                                          
+ %$EC_GEOSCOMMINIT4PACK     = 9;                                                
+                                                                                
+ %DECLARE $EC_GEOSCOMMSETNEWSTRUCT FIXED;                                       
+ %$EC_GEOSCOMMSETNEWSTRUCT  = 10;                                               
+                                                                                
+ %DECLARE $EC_GEOSCOMMSETENDSTRUCT FIXED;                                       
+ %$EC_GEOSCOMMSETENDSTRUCT  = 11;                                               
+                                                                                
+ %DECLARE $EC_GEOSCOMMADDFIELD2STRUCT FIXED;                                    
+ %$EC_GEOSCOMMADDFIELD2STRUCT = 12;                                             
+                                                                                
+                                                                                
+ /*******************************************************************/          
+ /***  PARAMETER - STRUKTUREN                                     ***/          
+ /*******************************************************************/          
+                                                                                
+ DCL 1 GC_INIT       BASED,                                                     
+     5 GC_ENTRYCODE                   BIN FIXED ( 15 ),                         
+     5 GC_GEOSDATA                    POINTER,                                  
+     5 GC_GEOSCOMM_PTR                POINTER;                                  
+                                                                                
+ DCL 1 GC            BASED,                                                     
+     5 GC_ENTRYCODE                   BIN FIXED ( 15 ),                         
+     5 GC_GEOSCOMM_PTR                POINTER;                                  
+                                                                                
+ DCL 1 GC_GETVERSION BASED,                                                     
+     5 GC_ENTRYCODE                   BIN FIXED ( 15 ),                         
+     5 GC_VERSION_TEXT                CHAR ( 255 ) VAR;                         
+                                                                                
+ /*******************************************************************/          
+ /***  STRUKTUREN FUER GEPACKTE GEOS DATEN                        ***/          
+ /*******************************************************************/          
+                                                                                
+ DCL 1 STRUCT_HEADER_CHAR BASED,     /* # FORMAT */                             
+     5 FORMAT                         CHAR,                                     
+     5 STRUCT_NUMBER                  TYPE_GEOS_STRUCTNR_CHAR,                  
+     5 STRUCT_LENGTH                  CHAR ( 5 ),                               
+     5 STRUCT_RESERVED                CHAR ( 5 );                               
+                                                                                
+ DCL 1 STRUCT_HEADER_BIN  BASED,     /* $ FORMAT */                             
+     5 FORMAT                         CHAR,                                     
+     5 STRUCT_NUMBER                  TYPE_GEOS_STRUCTNR_BIN  ,                 
+     5 STRUCT_LENGTH                  BIN FIXED ( 15 ),                         
+     5 STRUCT_RESERVED,                                                         
+       10 STRUCT_RESERVED(2)          BIN FIXED ( 15 );                         
+                                                                                
+ DCL 1 PACKEDGEOSDATA_STR BASED,     /* STEUERSTRUKTUR GEP. DATEN */            
+     5 FORMAT                         CHAR,                                     
+     5 STRUCT,                                                                  
+       10 STRUCT_NUMBER               TYPE_GEOS_STRUCTNR_BIN  ,                 
+       10 STRUCT_LENGTH               BIN FIXED ( 15 ),                         
+     5 PACKEDDATA,                                                              
+       10 CURR_POS                    BIN FIXED ( 15 ),                         
+       10 CURR_OFFSET                 BIN FIXED ( 15 ),                         
+       10 PTR_HEADER                  POINTER,                                  
+       10 PTR_DATA                    POINTER,                                  
+       10 DATA_LENGTH                 BIN FIXED ( 15 ),                         
+       10 DATA_LENGTH_PREV            BIN FIXED ( 15 ),                         
+       10 MAXSIZE_GEOS_STRING         BIN FIXED ( 15 ),                         
+     5 FIELDDATA ,                                                              
+       10 FIELD_DOMAIN                CHAR            ,                         
+       10 FIELD_LENGTH                BIN FIXED ( 15 ),                         
+       10 FIELD_IND                   CHAR      (  3 ),                         
+       10 FIELD_DATA                  POINTER,                                  
+     5 RESERVED_CHAR                  CHAR      (  5 ),                         
+     5 RESERVED_BIN,                                                            
+       10 RESERVED(2)                 BIN FIXED ( 15 );                         
+                                                                                
+                                                                                

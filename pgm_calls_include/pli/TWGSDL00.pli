@@ -1,0 +1,66 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  PROJECT     :   PSK/BAWAG GEOS - DATENPOOL I                                
+ !                                                                              
+ !  FILE        :   TWGSDL00                                                    
+ !                                                                              
+ !  DESCRIPTION :   CONSTANTS AND STRUCTURES FOR WTGSDL00                       
+ !                                                                              
+ !  AUTHOR      :   W.BALLAUER                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          Modification History                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  02.03.02    :   CREATION                                                    
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+                                                                                
+ /*******************************************************************/          
+ /***  PROGRAM CONSTANTS                                          ***/          
+ /*******************************************************************/          
+                                                                                
+ %DECLARE $MLISTNAME_KEYS CHAR;                                                 
+ %$MLISTNAME_KEYS = '''PKEYDATA''';                                             
+                                                                                
+ %DECLARE $DP_TABLE_SUFFIX CHAR;                                                
+ %$DP_TABLE_SUFFIX = '''WGD4''';                                                
+                                                                                
+ %DECLARE $DP_TABLE_HIST_SUFFIX CHAR;                                           
+ %$DP_TABLE_HIST_SUFFIX = '''WGH''';                                            
+                                                                                
+ %DECLARE $HTAB_KEYS            CHAR;                                           
+ %$HTAB_KEYS            = '''WGD1''';                                           
+                                                                                
+ %DECLARE $LP_VERSION           CHAR;                                           
+ %$LP_VERSION           = '''1.02''';                                           
+                                                                                
+ %DECLARE $RC_KURSDELETE        FIXED;                                          
+ %$RC_KURSDELETE        = 24;                                                   
+                                                                                
+ /*******************************************************************/          
+ /***  STRUCTURE FOR KEYDATA                                      ***/          
+ /*******************************************************************/          
+                                                                                
+ DCL 1 KEY_DATA  BASED,                                                         
+     5 KEY_FIELD                     CHAR      ( 80 ) VAR,                      
+     5 KEY_IS_PK_FIELD               BOOLEAN             ,                      
+     5 KEY_VONPOS                    BIN FIXED ( 15 ),                          
+     5 KEY_BISPOS                    BIN FIXED ( 15 ),                          
+     /* KEY_DATATYPE IS EQUAL TO SQLTYPE FROM SQLDA */                          
+     5 KEY_DATATYPE                  BIN FIXED ( 15 ),                          
+     5 KEY_DATALEN                   BIN FIXED ( 15 ),                          
+     /* KEY_DATAVALUE CONTAINS VALUES FROM EXTRACT DATA FILE */                 
+     /* IT POINTS TO AN AREA, WHICH HAVE SIZE */                                
+     /* KEY_BISPOS - KEY_VONPOS + 1 */                                          
+     5 KEY_DATAVALUE_LEN             BIN FIXED ( 15 ),                          
+     5 KEY_DATAVALUE                 POINTER         ;                          
+                                                                                
+                                                                                

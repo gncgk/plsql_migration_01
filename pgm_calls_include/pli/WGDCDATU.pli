@@ -1,0 +1,9 @@
+ /*********************************************************************/WGDCDATU
+ /* PLI DECLARATION FOR TABLE TGEO08.WGD1DATU                         */WGDCDATU
+ /*********************************************************************/WGDCDATU
+      5 TAG      CHAR(8),                                               WGDCDATU
+      5 DATUM    CHAR(10),                                              WGDCDATU
+      5 VIEWNAME CHAR(8)                                                WGDCDATU
+ /*********************************************************************/WGDCDATU
+ /* THE NUMBER OF COLUMNS DESCRIBED BY THIS DECLARATION IS 3          */WGDCDATU
+ /*********************************************************************/WGDCDATU

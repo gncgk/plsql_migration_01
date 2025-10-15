@@ -1,0 +1,66 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  PROJECT     :   PSK/BAWAG GEOS - DATENPOOL I                                
+ !                                                                              
+ !  FILE        :   TWGSDS00                                                    
+ !                                                                              
+ !  DESCRIPTION :   INCLUDE FILE FOR WTGSDs00                                   
+ !                                                                              
+ !  AUTHOR      :   W.BALLAUER                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          MODIFICATION HISTORY                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  23.05.02    :   CREATION                                                    
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+ %INCLUDE (TWGSDE03);           /* BUILTIN FUNCTIONS */                         
+ %INCLUDE (TWGSDE02);           /* GEOS DEFAULTS     */                         
+ %INCLUDE (TWGSDE01);           /* CONSTANTS         */                         
+ %INCLUDE (TWGSDE04);           /* OUTPUT STRUCTURES */                         
+                                                                                
+ /*******************************************************************/          
+ /***  KONSTANTE                                                  ***/          
+ /*******************************************************************/          
+                                                                                
+ %DECLARE $SAVE_VONBIS    ENTRY;                                                
+ %$SAVE_VONBIS: PROCEDURE(GSTRUCT,COLNAME,COLLEN,INDEX_NAME)                    
+                RETURNS (CHAR);                                                 
+ DECLARE GSTRUCT    CHAR;                                                       
+ DECLARE COLNAME    CHAR;                                                       
+ DECLARE COLLEN     CHAR;                                                       
+ DECLARE INDEX_NAME CHAR;                                                       
+ RETURN (                                                                       
+    '  PTR_MLVONBIS = SAVE_VONBIS_DATA ( '                                      
+  !!'    '!!GSTRUCT!!' ,'                                                       
+  !!'    '!!COLNAME!!' ,'                                                       
+  !!'    '!!COLLEN !!' ,'                                                       
+  !!'    '!!INDEX_NAME !!' );' );                                               
+ %END $SAVE_VONBIS;                                                             
+                                                                                
+ %DECLARE $CHECK_VONBIS    ENTRY;                                               
+ %$CHECK_VONBIS: PROCEDURE(GSTRUCT,COLNAME,COLLEN,INDEX_NAME)                   
+                 RETURNS (CHAR);                                                
+ DECLARE GSTRUCT    CHAR;                                                       
+ DECLARE COLNAME    CHAR;                                                       
+ DECLARE COLLEN     CHAR;                                                       
+ DECLARE INDEX_NAME CHAR;                                                       
+ RETURN (                                                                       
+    'IF ( BVONBISHEADER = TRUE ! '                                              
+  !!'     BVONBISSTRUCT = TRUE ) THEN DO;'                                      
+  !!'  PTR_MLVONBIS = SAVE_VONBIS_DATA ( '                                      
+  !!'    '!!GSTRUCT!!' ,'                                                       
+  !!'    '!!COLNAME!!' ,'                                                       
+  !!'    '!!COLLEN !!' ,'                                                       
+  !!'    '!!INDEX_NAME !!' );'                                                  
+  !!'END;' );                                                                   
+ %END $CHECK_VONBIS;                                                            
+                                                                                

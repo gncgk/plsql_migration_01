@@ -1,0 +1,62 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  PROJECT     :   PSK/BAWAG GEOS - DATENPOOL                                  
+ !                                                                              
+ !  FILE        :   TWGSDE03                                                    
+ !                                                                              
+ !  DESCRIPTION :   BUILTIN FUNCTION                                            
+ !                                                                              
+ !  AUTHOR      :   W.BALLAUER                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          MODIFICATION HISTORY                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  12.11.01    :   CREATION                                                    
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+ /*******************************************************************/          
+ /***  BUILTIN FUNCTIONS                                          ***/          
+ /*******************************************************************/          
+                                                                                
+ DCL (PLIRETC,                                                                  
+      PLIRETV,                                                                  
+      POINTERADD,                                                               
+      BINARYVALUE,                                                              
+      CSTG,                                                                     
+      STG,                                                                      
+      FLOAT,                                                                    
+      DATETIME,                                                                 
+      DATE,                                                                     
+      TIME,                                                                     
+      HBOUND,                                                                   
+      LBOUND,                                                                   
+      LENGTH,                                                                   
+      VERIFY,                                                                   
+      INDEX,                                                                    
+      BINARY,                                                                   
+      DECIMAL,                                                                  
+      ADDR,                                                                     
+      SUBSTR,                                                                   
+      ONCHAR,                                                                   
+      ONCODE,                                                                   
+      ONSOURCE,                                                                 
+      STATUS,                                                                   
+      LOW,                                                                      
+      STRING,                                                                   
+      REPEAT,                                                                   
+      TRANSLATE,                                                                
+      MOD ,                                                                     
+      NULL,                                                                     
+      PLIDUMP,                                                                  
+      CHAR,                                                                     
+      DIM) BUILTIN;                                                             
+                                                                                
+                                                                                

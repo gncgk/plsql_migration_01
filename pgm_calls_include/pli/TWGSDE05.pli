@@ -1,0 +1,150 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  PROJECT     :   PSK/BAWAG GEOS - DATENPOOL                                  
+ !                                                                              
+ !  FILE        :   TWGSDE05                                                    
+ !                                                                              
+ !  DESCRIPTION :   DEFINE ERROR NUMBERS                                        
+ !                                                                              
+ !  AUTHOR      :   W.BALLAUER                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          MODIFICATION HISTORY                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  21.05.02    :   CREATION                                                    
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+                                                                                
+ /*******************************************************************/          
+ /***  ERROR NUMBERS                                              ***/          
+ /*******************************************************************/          
+                                                                                
+ %DECLARE $DP001      CHAR;                                                     
+ %$DP001     = '''DP001''';                                                     
+ %DECLARE $DP002      CHAR;                                                     
+ %$DP002     = '''DE001''';                                                     
+ %DECLARE $DP003      CHAR;                                                     
+ %$DP003     = '''TE001''';                                                     
+ %DECLARE $DP004      CHAR;                                                     
+ %$DP004     = '''DP002''';                                                     
+ %DECLARE $DP005      CHAR;                                                     
+ %$DP005     = '''DE002''';                                                     
+ %DECLARE $DP006      CHAR;                                                     
+ %$DP006     = '''DE003''';                                                     
+ %DECLARE $DP007      CHAR;                                                     
+ %$DP007     = '''DP003''';                                                     
+ %DECLARE $DP008      CHAR;                                                     
+ %$DP008     = '''DP004''';                                                     
+ %DECLARE $DP009      CHAR;                                                     
+ %$DP009     = '''DE004''';                                                     
+ %DECLARE $DP010      CHAR;                                                     
+ %$DP010     = '''DP005''';                                                     
+ %DECLARE $DP011      CHAR;                                                     
+ %$DP011     = '''DP011''';                                                     
+ %DECLARE $DP012      CHAR;                                                     
+ %$DP012     = '''DP006''';                                                     
+ %DECLARE $DP013      CHAR;                                                     
+ %$DP013     = '''TE002''';                                                     
+ %DECLARE $DP014      CHAR;                                                     
+ %$DP014     = '''DP007''';                                                     
+ %DECLARE $DP015      CHAR;                                                     
+ %$DP015     = '''DP008''';                                                     
+ %DECLARE $DP016      CHAR;                                                     
+ %$DP016     = '''TE003''';                                                     
+ %DECLARE $DP017      CHAR;                                                     
+ %$DP017     = '''DP009''';                                                     
+ %DECLARE $DP018      CHAR;                                                     
+ %$DP018     = '''DP010''';                                                     
+ %DECLARE $DP019      CHAR;                                                     
+ %$DP019     = '''DE006''';                                                     
+ %DECLARE $DP020      CHAR;                                                     
+ %$DP020     = '''DE007''';                                                     
+ %DECLARE $DP021      CHAR;                                                     
+ %$DP021     = '''DE008''';                                                     
+ %DECLARE $DP022      CHAR;                                                     
+ %$DP022     = '''DE009''';                                                     
+ %DECLARE $DP023      CHAR;                                                     
+ %$DP023     = '''DE010''';                                                     
+ %DECLARE $DP024      CHAR;                                                     
+ %$DP024     = '''DE011''';                                                     
+ %DECLARE $DP025      CHAR;                                                     
+ %$DP025     = '''DE012''';                                                     
+ %DECLARE $DP026      CHAR;                                                     
+ %$DP026     = '''DE026''';                                                     
+ %DECLARE $DP027      CHAR;                                                     
+ %$DP027     = '''DE027''';                                                     
+ %DECLARE $DP028      CHAR;                                                     
+ %$DP028     = '''DE028''';                                                     
+ %DECLARE $DP029      CHAR;                                                     
+ %$DP029     = '''DP013''';                                                     
+ %DECLARE $DP030      CHAR;                                                     
+ %$DP030     = '''DE030''';                                                     
+ %DECLARE $DP031      CHAR;                                                     
+ %$DP031     = '''DP014''';                                                     
+ %DECLARE $DP032      CHAR;                                                     
+ %$DP032     = '''DP015''';                                                     
+ %DECLARE $DP033      CHAR;                                                     
+ %$DP033     = '''DE016''';                                                     
+ %DECLARE $DP034      CHAR;                                                     
+ %$DP034     = '''DE034''';                                                     
+ %DECLARE $DP035      CHAR;                                                     
+ %$DP035     = '''DE035''';                                                     
+ %DECLARE $DP036      CHAR;                                                     
+ %$DP036     = '''DP017''';                                                     
+ %DECLARE $DP037      CHAR;                                                     
+ %$DP037     = '''DE037''';                                                     
+ %DECLARE $DP038      CHAR;                                                     
+ %$DP038     = '''DE038''';                                                     
+ %DECLARE $DP039      CHAR;                                                     
+ %$DP039     = '''DP018''';                                                     
+ %DECLARE $DP040      CHAR;                                                     
+ %$DP040     = '''DE040''';                                                     
+ %DECLARE $DP041      CHAR;                                                     
+ %$DP041     = '''DE041''';                                                     
+ %DECLARE $DP042      CHAR;                                                     
+ %$DP042     = '''DE042''';                                                     
+ %DECLARE $DP043      CHAR;                                                     
+ %$DP043     = '''DP019''';                                                     
+ %DECLARE $DP044      CHAR;                                                     
+ %$DP044     = '''DL001''';                                                     
+ %DECLARE $DP045      CHAR;                                                     
+ %$DP045     = '''DL002''';                                                     
+ %DECLARE $DP046      CHAR;                                                     
+ %$DP046     = '''DL003''';                                                     
+ %DECLARE $DP047      CHAR;                                                     
+ %$DP047     = '''DL004''';                                                     
+ %DECLARE $DP048      CHAR;                                                     
+ %$DP048     = '''DL005''';                                                     
+ %DECLARE $DP049      CHAR;                                                     
+ %$DP049     = '''DL006''';                                                     
+ %DECLARE $DP050      CHAR;                                                     
+ %$DP050     = '''DL007''';                                                     
+ %DECLARE $DP051      CHAR;                                                     
+ %$DP051     = '''DL008''';                                                     
+ %DECLARE $DP052      CHAR;                                                     
+ %$DP052     = '''DL009''';                                                     
+ %DECLARE $DP053      CHAR;                                                     
+ %$DP053     = '''DL010''';                                                     
+ %DECLARE $DP054      CHAR;                                                     
+ %$DP054     = '''DK001''';                                                     
+ %DECLARE $DP055      CHAR;                                                     
+ %$DP055     = '''DK002''';                                                     
+ %DECLARE $DP056      CHAR;                                                     
+ %$DP056     = '''DE043''';                                                     
+ %DECLARE $DP057      CHAR;                                                     
+ %$DP057     = '''DE044''';                                                     
+ %DECLARE $DP058      CHAR;                                                     
+ %$DP058     = '''DP020''';                                                     
+ %DECLARE $DP059      CHAR;                                                     
+ %$DP059     = '''DP021''';                                                     
+ %DECLARE $DP060      CHAR;                                                     
+ %$DP060     = '''DP022''';                                                     
+                                                                                

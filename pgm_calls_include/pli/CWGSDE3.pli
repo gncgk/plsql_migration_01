@@ -1,0 +1,280 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  PROJECT     :   PSK/BAWAG GEOS - DATENPOOL                                  
+ !                                                                              
+ !  FILE        :   CWGSDE3                                                     
+ !                                                                              
+ !  DESCRIPTION :   INTERNAL STRUCTURES FOR UTILITY FUNCTIONS                   
+ !                                                                              
+ !  AUTHOR      :   W.BALLAUER                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          Modification History                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  12.11.01    :   CREATION                                                    
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+ /*******************************************************************/          
+ /***  ENTRIES IN WCGSDE3                                         ***/          
+ /*******************************************************************/          
+                                                                                
+ %DCL WCGSDE3_SET_REPORT_HEADER  CHAR ;                                         
+ %WCGSDE3_SET_REPORT_HEADER  = 'WCGSHEA';                                       
+                                                                                
+ DCL WCGSDE3_SET_REPORT_HEADER  EXTERNAL                                        
+                                ENTRY (CHAR (*) VAR);                           
+                                                                                
+ %DCL WCGSDE3_GET_VERSION        CHAR;                                          
+ %WCGSDE3_GET_VERSION        = 'WCGSVER';                                       
+                                                                                
+ DCL WCGSDE3_GET_VERSION        EXTERNAL                                        
+                                ENTRY                                           
+                                RETURNS ( CHAR ( 255 ) VAR );                   
+                                                                                
+ %DCL WCGSDE3_FORMAT_LOGTIME       CHAR;                                        
+ %WCGSDE3_FORMAT_LOGTIME       = 'WCGSLOG';                                     
+                                                                                
+ DCL WCGSDE3_FORMAT_LOGTIME       EXTERNAL                                      
+                                  ENTRY (CHAR (*) VAR)                          
+                                  RETURNS (CHAR ( 23 ));                        
+                                                                                
+ %DCL WCGSDE3_GENERATE_REPORT_LINE CHAR;                                        
+ %WCGSDE3_GENERATE_REPORT_LINE = 'WCGSINE';                                     
+                                                                                
+ DCL WCGSDE3_GENERATE_REPORT_LINE EXTERNAL                                      
+                                  ENTRY (FILE VARIABLE, CHAR (*) VAR);          
+                                                                                
+ %DCL WCGSDE3_GENERATE_ONLY_TEXT   CHAR;                                        
+ %WCGSDE3_GENERATE_ONLY_TEXT   = 'WCGSONT';                                     
+                                                                                
+ DCL WCGSDE3_GENERATE_ONLY_TEXT   EXTERNAL                                      
+                                  ENTRY (FILE VARIABLE, CHAR (*) VAR);          
+                                                                                
+ %DCL WCGSDE3_GENERATE_REPORT_PAGE CHAR;                                        
+ %WCGSDE3_GENERATE_REPORT_PAGE = 'WCGSAGE';                                     
+                                                                                
+ DCL WCGSDE3_GENERATE_REPORT_PAGE EXTERNAL                                      
+                          ENTRY (FILE VARIABLE, CHAR (*) VAR, BIT );            
+                                                                                
+ %DCL WCGSDE3_GENERATE_REPORT_STRIP CHAR;                                       
+ %WCGSDE3_GENERATE_REPORT_STRIP = 'WCGSSTR';                                    
+                                                                                
+ DCL WCGSDE3_GENERATE_REPORT_STRIP EXTERNAL                                     
+                  ENTRY (FILE VARIABLE, CHAR (*) VAR, BIN FIXED(15) );          
+ /*                                                                             
+ %DCL WCGSDE3_MLISTADD              CHAR;                                       
+ %WCGSDE3_MLISTADD              = 'WCMLADD';                                    
+                                                                                
+ DCL WCGSDE3_MLISTADD              EXTERNAL                                     
+                                   ENTRY (PTR,                                  
+                                          CHAR(*) VAR,                          
+                                          CHAR(*) VAR,                          
+                                          PTR)                                  
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_MLISTSEARCH           CHAR;                                       
+ %WCGSDE3_MLISTSEARCH           = 'WCMLSEA';                                    
+                                                                                
+ DCL WCGSDE3_MLISTSEARCH           EXTERNAL                                     
+                                   ENTRY (PTR,                                  
+                                          CHAR(*) VAR,                          
+                                          BIT)                                  
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_SLISTSEARCH           CHAR;                                       
+ %WCGSDE3_SLISTSEARCH           = 'WCSLSEA';                                    
+                                                                                
+ DCL WCGSDE3_SLISTSEARCH           EXTERNAL                                     
+                                   ENTRY (PTR,                                  
+                                          CHAR(*) VAR,                          
+                                          BIT)                                  
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_SLISTSEARCHDATA       CHAR;                                       
+ %WCGSDE3_SLISTSEARCHDATA       = 'WCSLSDA';                                    
+                                                                                
+ DCL WCGSDE3_SLISTSEARCHDATA       EXTERNAL                                     
+                                   ENTRY (PTR,                                  
+                                          CHAR (*) VAR,                         
+                                          CHAR (*) VAR)                         
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_SLISTNEXTDATA         CHAR;                                       
+ %WCGSDE3_SLISTNEXTDATA         = 'WCSLNDA';                                    
+                                                                                
+ DCL WCGSDE3_SLISTNEXTDATA         EXTERNAL                                     
+                                   ENTRY (PTR,                                  
+                                          PTR)                                  
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_SLISTFIRST            CHAR;                                       
+ %WCGSDE3_SLISTFIRST            = 'WCSLFIR';                                    
+                                                                                
+ DCL WCGSDE3_SLISTFIRST            EXTERNAL                                     
+                                   ENTRY (PTR)                                  
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_SLISTNEXT             CHAR;                                       
+ %WCGSDE3_SLISTNEXT             = 'WCSLNEX';                                    
+                                                                                
+ DCL WCGSDE3_SLISTNEXT             EXTERNAL                                     
+                                   ENTRY (PTR,                                  
+                                          PTR)                                  
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_MLISTNEXT             CHAR;                                       
+ %WCGSDE3_MLISTNEXT             = 'WCMLNEX';                                    
+                                                                                
+ DCL WCGSDE3_MLISTNEXT             EXTERNAL                                     
+                                   ENTRY (PTR,                                  
+                                          PTR)                                  
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_SLISTPREVDATA         CHAR;                                       
+ %WCGSDE3_SLISTPREVDATA         = 'WCSLPDA';                                    
+                                                                                
+ DCL WCGSDE3_SLISTPREVDATA         EXTERNAL                                     
+                                   ENTRY (PTR,                                  
+                                          PTR)                                  
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_SLISTSETDATA          CHAR;                                       
+ %WCGSDE3_SLISTSETDATA          = 'WCSLSED';                                    
+                                                                                
+ DCL WCGSDE3_SLISTSETDATA          EXTERNAL                                     
+                                   ENTRY (PTR,                                  
+                                          PTR)                                  
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_SLISTGETDATA          CHAR;                                       
+ %WCGSDE3_SLISTGETDATA          = 'WCSLGED';                                    
+                                                                                
+ DCL WCGSDE3_SLISTGETDATA          EXTERNAL ENTRY (PTR)                         
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_FREEHLIST             CHAR;                                       
+ %WCGSDE3_FREEHLIST             = 'WCFREEH';                                    
+                                                                                
+ DCL WCGSDE3_FREEHLIST             EXTERNAL ENTRY (PTR)                         
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_FREESLIST             CHAR;                                       
+ %WCGSDE3_FREESLIST             = 'WCFREES';                                    
+                                                                                
+ DCL WCGSDE3_FREESLIST             EXTERNAL ENTRY (PTR,PTR)                     
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_FREEMLIST             CHAR;                                       
+ %WCGSDE3_FREEMLIST             = 'WCFREEM';                                    
+                                                                                
+ DCL WCGSDE3_FREEMLIST             EXTERNAL ENTRY (PTR,PTR,BIT)                 
+                                   RETURNS (POINTER);                           
+                                                                                
+ %DCL WCGSDE3_REPORTLIST            CHAR;                                       
+ %WCGSDE3_REPORTLIST            = 'WCREPLI';                                    
+                                                                                
+ DCL WCGSDE3_REPORTLIST            EXTERNAL                                     
+                                   ENTRY (PTR,                                  
+                                          FILE VARIABLE);                       
+ */                                                                             
+ DCL GENERATE_REPORT GENERIC                                                    
+       (WCGSDE3_GENERATE_REPORT_LINE  WHEN (FILE,CHAR),                         
+        WCGSDE3_GENERATE_REPORT_PAGE  WHEN (FILE,CHAR,BIT),                     
+        WCGSDE3_GENERATE_REPORT_STRIP WHEN (FILE,CHAR,BIN FIXED(15)));          
+ /*                                                                             
+ %DCL WCGSDE3_GEOSCOMMFREE          CHAR;                                       
+ %WCGSDE3_GEOSCOMMFREE          = 'WCGCFRE';                                    
+                                                                                
+ DCL WCGSDE3_GEOSCOMMFREE          EXTERNAL                                     
+                                   ENTRY (PTR);                                 
+                                                                                
+ %DCL WCGSDE3_GEOSCOMMNEXTSTRUCTURE CHAR;                                       
+ %WCGSDE3_GEOSCOMMNEXTSTRUCTURE = 'WCGCNST';                                    
+                                                                                
+ DCL WCGSDE3_GEOSCOMMNEXTSTRUCTURE EXTERNAL                                     
+                                   ENTRY (PTR)                                  
+                                   RETURNS ( BIN FIXED ( 15 ) );                
+                                                                                
+ %DCL WCGSDE3_GEOSCOMMREADHEADER    CHAR;                                       
+ %WCGSDE3_GEOSCOMMREADHEADER    = 'WCGCRHE';                                    
+                                                                                
+ DCL WCGSDE3_GEOSCOMMREADHEADER    EXTERNAL                                     
+                                   ENTRY (PTR)                                  
+                                   RETURNS ( BIN FIXED ( 15 ) );                
+                                                                                
+ %DCL WCGSDE3_GEOSCOMMINIT          CHAR;                                       
+ %WCGSDE3_GEOSCOMMINIT          = 'WCGCINI';                                    
+                                                                                
+ DCL WCGSDE3_GEOSCOMMINIT          EXTERNAL                                     
+                                   ENTRY (PTR)                                  
+                                   RETURNS ( PTR );                             
+                                                                                
+ %DCL WCGSDE3_GEOSCOMMNEXTFIELD     CHAR;                                       
+ %WCGSDE3_GEOSCOMMNEXTFIELD     = 'WCGCNFI';                                    
+                                                                                
+ DCL WCGSDE3_GEOSCOMMNEXTFIELD     EXTERNAL                                     
+                                   ENTRY (PTR)                                  
+                                   RETURNS ( BIN FIXED ( 15 ) );                
+ */                                                                             
+ /*                                                                             
+ %DCL WCGSDE3_MALLOC                CHAR;                                       
+ %WCGSDE3_MALLOC                = 'WCMALLO';                                    
+                                                                                
+ DCL WCGSDE3_MALLOC                EXTERNAL                                     
+                                   ENTRY ( BIN FIXED ( 31 ) )                   
+                                   RETURNS ( POINTER );                         
+                                                                                
+ %DCL WCGSDE3_MFREE                 CHAR;                                       
+ %WCGSDE3_MFREE                 = 'WCMFREE';                                    
+                                                                                
+ DCL WCGSDE3_MFREE                 EXTERNAL                                     
+                                   ENTRY ( POINTER );                           
+ */                                                                             
+                                                                                
+                                                                                
+ /*******************************************************************/          
+ /***  STRUKTUREN FUER GEPACKTE GEOS DATEN                        ***/          
+ /*******************************************************************/          
+                                                                                
+ /*                                                                             
+ DCL 1 STRUCT_HEADER_CHAR BASED,                                                
+     5 FORMAT                         CHAR,                                     
+     5 STRUCT_NUMBER                  TYPE_GEOS_STRUCTNR_CHAR,                  
+     5 STRUCT_LENGTH                  CHAR ( 5 ),                               
+     5 STRUCT_RESERVED                CHAR ( 5 );                               
+                                                                                
+ DCL 1 STRUCT_HEADER_BIN  BASED,                                                
+     5 FORMAT                         CHAR,                                     
+     5 STRUCT_NUMBER                  TYPE_GEOS_STRUCTNR_BIN  ,                 
+     5 STRUCT_LENGTH                  BIN FIXED ( 15 ),                         
+     5 STRUCT_RESERVED,                                                         
+       10 STRUCT_RESERVED(2)          BIN FIXED ( 15 );                         
+                                                                                
+ DCL 1 PACKEDGEOSDATA_STR BASED,                                                
+     5 FORMAT                         CHAR,                                     
+     5 STRUCT,                                                                  
+       10 STRUCT_NUMBER               TYPE_GEOS_STRUCTNR_BIN  ,                 
+       10 STRUCT_LENGTH               BIN FIXED ( 15 ),                         
+     5 PACKEDDATA,                                                              
+       10 CURR_POS                    BIN FIXED ( 15 ),                         
+       10 CURR_OFFSET                 BIN FIXED ( 15 ),                         
+       10 PTR_DATA                    POINTER,                                  
+       10 DATA_LENGTH                 BIN FIXED ( 15 ),                         
+     5 FIELDDATA ,                                                              
+       10 FIELD_DOMAIN                CHAR            ,                         
+       10 FIELD_LENGTH                BIN FIXED ( 15 ),                         
+       10 FIELD_IND                   CHAR      (  3 ),                         
+       10 FIELD_DATA                  POINTER,                                  
+     5 RESERVED_CHAR                  CHAR      (  5 ),                         
+     5 RESERVED_BIN,                                                            
+       10 RESERVED(2)                 BIN FIXED ( 15 );                         
+ */                                                                             
+                                                                                

@@ -1,0 +1,168 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  PROJECT     :   PSK/BAWAG - DATENPOOL I                                     
+ !                                                                              
+ !  FILE        :   CWGSDS2                                                     
+ !                                                                              
+ !  DESCRIPTION :   DB2 FUNCTIONS FOR WTGSDS00                                  
+ !                                                                              
+ !  AUTHOR      :   W.BALLAUER                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          MODIFICATION HISTORY                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  23.05.02    :   ERSTELLUNG                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+ %DCL WCGSDS2_GET_VERSION   CHAR;                                               
+ %WCGSDS2_GET_VERSION   = 'WTGEVER';                                            
+                                                                                
+ DCL                                                                            
+     WCGSDS2_GET_VERSION   EXTERNAL ENTRY                                       
+                           RETURNS ( CHAR ( 255 ) VAR );                        
+                                                                                
+ %DCL WCGSDS2_GET_DATU_TAG        CHAR;                                         
+ %WCGSDS2_GET_DATU_TAG        = 'WTGDATT';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDS2_GET_DATU_TAG       EXTERNAL ENTRY                                  
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDS2_GET_DATU            CHAR;                                         
+ %WCGSDS2_GET_DATU            = 'WTGDATU';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDS2_GET_DATU           EXTERNAL ENTRY                                  
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDS2_UPDATE_DATU         CHAR;                                         
+ %WCGSDS2_UPDATE_DATU         = 'WDATUPD';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDS2_UPDATE_DATU        EXTERNAL ENTRY                                  
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDS2_INSERT_DATU         CHAR;                                         
+ %WCGSDS2_INSERT_DATU         = 'WDATINS';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDS2_INSERT_DATU        EXTERNAL ENTRY                                  
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDS2_GET_QUERYNO_PLANTAB CHAR;                                         
+ %WCGSDS2_GET_QUERYNO_PLANTAB = 'WTQUPLA';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDS2_GET_QUERYNO_PLANTAB EXTERNAL ENTRY                                 
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDS2_PREPARE_EXECUTE     CHAR;                                         
+ %WCGSDS2_PREPARE_EXECUTE     = 'WTPREXE';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDS2_PREPARE_EXECUTE     EXTERNAL ENTRY                                 
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDS2_READ_TST_TABLE CHAR;                                              
+ %WCGSDS2_READ_TST_TABLE = 'WTSTREA';                                           
+                                                                                
+ DCL                                                                            
+     WCGSDS2_READ_TST_TABLE EXTERNAL ENTRY                                      
+                             RETURNS ( BIN FIXED (31) );                        
+                                                                                
+ %DCL WCGSDS2_INSERT_TST_TABLE CHAR;                                            
+ %WCGSDS2_INSERT_TST_TABLE = 'WTSTINS';                                         
+                                                                                
+ DCL                                                                            
+     WCGSDS2_INSERT_TST_TABLE EXTERNAL ENTRY                                    
+                               RETURNS ( BIN FIXED (31) );                      
+                                                                                
+ %DCL WCGSDS2_COMMITWORK    CHAR;                                               
+ %WCGSDS2_COMMITWORK    = 'WCOMMIT';                                            
+                                                                                
+ DCL                                                                            
+    WCGSDS2_COMMITWORK      EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDS2_ROLLBACKWORK    CHAR;                                             
+ %WCGSDS2_ROLLBACKWORK    = 'WRBACK';                                           
+                                                                                
+ DCL                                                                            
+    WCGSDS2_ROLLBACKWORK    EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDS2_PREPARE_STMT    CHAR;                                             
+ %WCGSDS2_PREPARE_STMT    = 'WPSTMT';                                           
+                                                                                
+ DCL                                                                            
+    WCGSDS2_PREPARE_STMT    EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDS2_EXECUTE_STMT    CHAR;                                             
+ %WCGSDS2_EXECUTE_STMT    = 'WESTMT';                                           
+                                                                                
+ DCL                                                                            
+    WCGSDS2_EXECUTE_STMT    EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDS2_DESCRIBE_STMT    CHAR;                                            
+ %WCGSDS2_DESCRIBE_STMT    = 'WDSTMT';                                          
+                                                                                
+ DCL                                                                            
+    WCGSDS2_DESCRIBE_STMT   EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+ %DCL WCGSDS2_OPEN_STMT    CHAR;                                                
+ %WCGSDS2_OPEN_STMT    = 'WOSTMT';                                              
+                                                                                
+ DCL                                                                            
+    WCGSDS2_OPEN_STMT       EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDS2_FETCH_STMT    CHAR;                                               
+ %WCGSDS2_FETCH_STMT    = 'WFSTMT';                                             
+                                                                                
+ DCL                                                                            
+   WCGSDS2_FETCH_STMT       EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDS2_CLOSE_STMT    CHAR;                                               
+ %WCGSDS2_CLOSE_STMT    = 'WCSTMT';                                             
+                                                                                
+ DCL                                                                            
+   WCGSDS2_CLOSE_STMT       EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDS2_OPENDB2       CHAR;                                               
+ %WCGSDS2_OPENDB2       = 'WODB2';                                              
+                                                                                
+ DCL                                                                            
+   WCGSDS2_OPENDB2          EXTERNAL ENTRY;                                     
+                                                                                
+ %DCL WCGSDS2_CLOSEDB2       CHAR;                                              
+ %WCGSDS2_CLOSEDB2      = 'WCDB2';                                              
+                                                                                
+ DCL                                                                            
+   WCGSDS2_CLOSEDB2         EXTERNAL ENTRY;                                     
+                                                                                
+ %DCL WCGSDS2_GETSQLMESSAGE       CHAR;                                         
+ %WCGSDS2_GETSQLMESSAGE= 'WGMESS';                                              
+                                                                                
+ DCL WCGSDS2_GETSQLMESSAGE EXTERNAL ENTRY                                       
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                

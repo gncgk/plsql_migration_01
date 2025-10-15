@@ -1,0 +1,38 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  Project     :   PSK/BAWAG - Datenpool                                       
+ !                                                                              
+ !  File        :   CWSQLDA                                                     
+ !                                                                              
+ !  Description :   SQLDA definition                                            
+ !                                                                              
+ !  Author      :   W.Ballauer                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          Modification History                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  17.05.02    :   Erstellung                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+ DECLARE                                                                        
+   1 SQLDA BASED(SQLDAPTR),                                                     
+     2 SQLDAID CHAR(8),                                                         
+     2 SQLDABC FIXED(31) BINARY,                                                
+     2 SQLN    FIXED(15) BINARY,                                                
+     2 SQLD    FIXED(15) BINARY,                                                
+     2 SQLVAR(SQLSIZE REFER(SQLN)),                                             
+       3 SQLTYPE FIXED(15) BINARY,                                              
+       3 SQLLEN FIXED(15) BINARY,                                               
+       3 SQLDATA POINTER,                                                       
+       3 SQLIND POINTER,                                                        
+       3 SQLNAME CHAR(30) VAR;                                                  
+ DECLARE SQLSIZE FIXED(15) BINARY;                                              
+ DECLARE SQLDAPTR POINTER;                                                      

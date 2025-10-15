@@ -1,0 +1,171 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  Project     :   PSK/BAWAG - Datenpool I                                     
+ !                                                                              
+ !  FILE        :   CWGSDL2                                                     
+ !                                                                              
+ !  DESCRIPTION :   DB2-ZUGRIFFSROUTINE F. DP-LADEPROGRAMM                      
+ !                                                                              
+ !  Author      :   W.Ballauer                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          Modification History                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  07.11.01    :   Erstellung                                                  
+ !  27.11.01    :   FUNKTION ZUM ERMITTELN VON TABELLEN-DEF.                    
+ !                  der temp.table        (IBM01)                               
+ !                                                                              
+ !  27.04.06    :   neue funktion WCGSDL2_PREPARE_EXECUTE_PM                    
+ !                  SCHLAGER / SPRING                                           
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+ %DCL WCGSDL2_GET_VERSION   CHAR;                                               
+ %WCGSDL2_GET_VERSION   = 'WTGLVER';                                            
+                                                                                
+ DCL                                                                            
+     WCGSDL2_GET_VERSION   EXTERNAL ENTRY                                       
+                           RETURNS ( CHAR ( 255 ) VAR );                        
+                                                                                
+ %DCL WCGSDL2_GET_LAST_ENTRY CHAR;                                              
+ %WCGSDL2_GET_LAST_ENTRY   = 'WTGELET';                                         
+                                                                                
+ DCL                                                                            
+     WCGSDL2_GET_LAST_ENTRY  EXTERNAL ENTRY                                     
+                             RETURNS ( BIN FIXED ( 31 ) );                      
+                                                                                
+ %DCL WCGSDL2_PREPARE_EXECUTE     CHAR;                                         
+ %WCGSDL2_PREPARE_EXECUTE     = 'WTPREXL';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDL2_PREPARE_EXECUTE     EXTERNAL ENTRY                                 
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDL2_PREPARE_EXECUTE_PM  CHAR;                                         
+ %WCGSDL2_PREPARE_EXECUTE_PM  = 'WTPREXM';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDL2_PREPARE_EXECUTE_PM  EXTERNAL ENTRY                                 
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDL2_OPEN_KURS           CHAR;                                         
+ %WCGSDL2_OPEN_KURS           = 'WOPKURS';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDL2_OPEN_KURS           EXTERNAL ENTRY                                 
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDL2_FETCH_KURS          CHAR;                                         
+ %WCGSDL2_FETCH_KURS          = 'WFEKURS';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDL2_FETCH_KURS          EXTERNAL ENTRY                                 
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDL2_CHECK_4_DELETE      CHAR;                                         
+ %WCGSDL2_CHECK_4_DELETE      = 'WCHKURS';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDL2_CHECK_4_DELETE      EXTERNAL ENTRY                                 
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDL2_DELETE_KURS         CHAR;                                         
+ %WCGSDL2_DELETE_KURS         = 'WDEKURS';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDL2_DELETE_KURS         EXTERNAL ENTRY                                 
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDL2_CLOSE_KURS          CHAR;                                         
+ %WCGSDL2_CLOSE_KURS          = 'WCLKURS';                                      
+                                                                                
+ DCL                                                                            
+     WCGSDL2_CLOSE_KURS          EXTERNAL ENTRY                                 
+                                RETURNS ( BIN FIXED (31) );                     
+                                                                                
+ %DCL WCGSDL2_COMMITWORK    CHAR;                                               
+ %WCGSDL2_COMMITWORK    = 'WCOMMIL';                                            
+                                                                                
+ DCL                                                                            
+    WCGSDL2_COMMITWORK      EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDL2_ROLLBACKWORK    CHAR;                                             
+ %WCGSDL2_ROLLBACKWORK    = 'WRBACL';                                           
+                                                                                
+ DCL                                                                            
+    WCGSDL2_ROLLBACKWORK    EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDL2_PREPARE_STMT    CHAR;                                             
+ %WCGSDL2_PREPARE_STMT    = 'WPSTML';                                           
+                                                                                
+ DCL                                                                            
+    WCGSDL2_PREPARE_STMT    EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+ %DCL WCGSDL2_EXECUTE_STMT    CHAR;                                             
+ %WCGSDL2_EXECUTE_STMT    = 'WESTML';                                           
+                                                                                
+ DCL                                                                            
+    WCGSDL2_EXECUTE_STMT    EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDL2_DESCRIBE_STMT    CHAR;                                            
+ %WCGSDL2_DESCRIBE_STMT    = 'WDSTML';                                          
+                                                                                
+ DCL                                                                            
+    WCGSDL2_DESCRIBE_STMT   EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+ %DCL WCGSDL2_OPEN_STMT    CHAR;                                                
+ %WCGSDL2_OPEN_STMT    = 'WOSTML';                                              
+                                                                                
+ DCL                                                                            
+    WCGSDL2_OPEN_STMT       EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDL2_FETCH_STMT    CHAR;                                               
+ %WCGSDL2_FETCH_STMT    = 'WFSTML';                                             
+                                                                                
+ DCL                                                                            
+   WCGSDL2_FETCH_STMT       EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+                                                                                
+ %DCL WCGSDL2_CLOSE_STMT    CHAR;                                               
+ %WCGSDL2_CLOSE_STMT    = 'WCSTML';                                             
+                                                                                
+ DCL                                                                            
+   WCGSDL2_CLOSE_STMT       EXTERNAL ENTRY                                      
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                
+ %DCL WCGSDL2_OPENDB2       CHAR;                                               
+ %WCGSDL2_OPENDB2       = 'WODB2L';                                             
+                                                                                
+ DCL                                                                            
+   WCGSDL2_OPENDB2          EXTERNAL ENTRY;                                     
+                                                                                
+ %DCL WCGSDL2_CLOSEDB2       CHAR;                                              
+ %WCGSDL2_CLOSEDB2      = 'WCDB2L';                                             
+                                                                                
+ DCL                                                                            
+   WCGSDL2_CLOSEDB2         EXTERNAL ENTRY;                                     
+                                                                                
+ %DCL WCGSDL2_GETSQLMESSAGE       CHAR;                                         
+ %WCGSDL2_GETSQLMESSAGE= 'WLMESS';                                              
+                                                                                
+ DCL WCGSDL2_GETSQLMESSAGE EXTERNAL ENTRY                                       
+                            RETURNS ( BIN FIXED (31) );                         
+                                                                                

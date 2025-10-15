@@ -1,0 +1,461 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  PROJECT     :   PSK/BAWAG GEOS - DATENPOOL                                  
+ !                                                                              
+ !  FILE        :   TWGSDE01                                                    
+ !                                                                              
+ !  DESCRIPTION :   CONSTANTS AND MACROS                                        
+ !                                                                              
+ !  AUTHOR      :   W.BALLAUER                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          MODIFICATION HISTORY                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  12.11.01    :   CREATION                                                    
+ !  27.01.03    :   DEFINITION FORMAT PMSR ($IBM01) W.BALLAUER                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+                                                                                
+ /*******************************************************************/          
+ /***  KONSTANTE                                                  ***/          
+ /*******************************************************************/          
+                                                                                
+ /*******************************************************************/          
+ /***  DATENPOOL PROGRAMM VERSION                                 ***/          
+ /*******************************************************************/          
+                                                                                
+ %DECLARE $DB2OPEN   CHAR;                                                      
+ %$DB2OPEN   = '''OPEN        ''';                                              
+                                                                                
+ %DECLARE $DB2CLOSE  CHAR;                                                      
+ %$DB2CLOSE  = '''CLOSE       ''';                                              
+                                                                                
+ %DECLARE $DB2CONNECT CHAR;                                                     
+ %$DB2CONNECT= '''CONNECT     ''';                                              
+                                                                                
+ %DECLARE $DB2DISCONNECT CHAR;                                                  
+ %$DB2DISCONNECT= '''DISCONNECT  ''';                                           
+                                                                                
+ %DECLARE DP_VERSION CHAR;                                                      
+ %DP_VERSION = '''0.99''';                                                      
+                                                                                
+ %DECLARE $IS_SQLERROR ENTRY;                                                   
+ %$IS_SQLERROR: PROCEDURE RETURNS (CHAR);                                       
+ RETURN ( ' SQLCA.SQLCODE ^= 0 & SQLCA.SQLCODE ^= 100 ' );                      
+ %END $IS_SQLERROR;                                                             
+                                                                                
+ %DECLARE $MESS_INFO              CHAR;                                         
+ %$MESS_INFO              = '''I''';                                            
+ %DECLARE $MESS_WARNING           CHAR;                                         
+ %$MESS_WARNING           = '''W''';                                            
+ %DECLARE $MESS_ERROR             CHAR;                                         
+ %$MESS_ERROR             = '''E''';                                            
+ %DECLARE $MESS_SEVERE            CHAR;                                         
+ %$MESS_SEVERE            = '''S''';                                            
+                                                                                
+ %DECLARE $SELECT_STMT            CHAR;                                         
+ %$SELECT_STMT            = '''SELECT''';                                       
+                                                                                
+ %DECLARE $INSERT_STMT            CHAR;                                         
+ %$INSERT_STMT            = '''INSERT''';                                       
+                                                                                
+ %DECLARE $OPEN_CURSOR            CHAR;                                         
+ %$OPEN_CURSOR            = '''OPEN-CURSOR''';                                  
+                                                                                
+ %DECLARE $FETCH_CURSOR            CHAR;                                        
+ %$FETCH_CURSOR           = '''FETCH-CURSOR''';                                 
+                                                                                
+ %DECLARE $CLOSE_CURSOR            CHAR;                                        
+ %$CLOSE_CURSOR           = '''CLOSE-CURSOR''';                                 
+                                                                                
+ %DECLARE $PREPARE_EXECUTE_STMT            CHAR;                                
+ %$PREPARE_EXECUTE_STMT           = '''PREPEXE''';                              
+                                                                                
+ %DECLARE $PREPARE_STMT            CHAR;                                        
+ %$PREPARE_STMT           = '''PREPARE''';                                      
+                                                                                
+ %DECLARE $EXECUTE_STMT            CHAR;                                        
+ %$EXECUTE_STMT           = '''EXECUTE''';                                      
+                                                                                
+ %DECLARE $DESCRIBE_STMT           CHAR;                                        
+ %$DESCRIBE_STMT          = '''DESCRIBE''';                                     
+                                                                                
+ %DECLARE $CHAR_FORMAT            CHAR;                                         
+ %$CHAR_FORMAT            = '''#''';                                            
+ %DECLARE $BINARY_FORMAT          CHAR;                                         
+ %$BINARY_FORMAT          = '''$''';                                            
+                                                                                
+ %DECLARE $TEXT_GEOS               CHAR;                                        
+ %$TEXT_GEOS              = '''GEOS''';                                         
+                                                                                
+ %DECLARE $FIELD_DELIMITER         CHAR;                                        
+ %$FIELD_DELIMITER        = '''/''';                                            
+                                                                                
+ %DECLARE $FORMAT_GEOS#            CHAR;                                        
+ %$FORMAT_GEOS#           = '''GEOS#''';                                        
+ %DECLARE $FORMAT_GEOS$            CHAR;                                        
+ %$FORMAT_GEOS$           = '''GEOS$''';                                        
+                                                                                
+ %DECLARE $FORMAT_FLAT             CHAR;                                        
+ %$FORMAT_FLAT            = '''FLAT''';                                         
+                                                                                
+ %DECLARE $FORMAT_FLATD            CHAR;                                        
+ %$FORMAT_FLATD           = '''FLATD''';                                        
+                                                                                
+ %DECLARE $FORMAT_DB2              CHAR;                                        
+ %$FORMAT_DB2             = '''DB2''';                                          
+                                                                                
+ %DECLARE $FORMAT_STRAT            CHAR;                                        
+ %$FORMAT_STRAT           = '''STRAT''';                                        
+                                                                                
+ %DECLARE $FORMAT_VAR              CHAR;                                        
+ %$FORMAT_VAR             = '''VAR''';                                          
+                                                                                
+ %DECLARE $FORMAT_PMSR             CHAR;    /* $IBM01 */                        
+ %$FORMAT_PMSR            = '''PMSR''';                                         
+                                                                                
+ %DECLARE $RC_PRINT_FORMAT         CHAR;                                        
+ %$RC_PRINT_FORMAT        = 'PIC ''S99999''';                                   
+                                                                                
+ %DECLARE $RC_TYPE                 CHAR;                                        
+ %$RC_TYPE                = 'BINARY FIXED ( 15 ) ';                             
+                                                                                
+ %DECLARE $IS_BINARY_FORMAT ENTRY;                                              
+ %$IS_BINARY_FORMAT: PROCEDURE(VALUE) RETURNS (CHAR);                           
+ DECLARE VALUE      CHAR;                                                       
+ RETURN ( VALUE!!' = '!!$BINARY_FORMAT );                                       
+ %END $IS_BINARY_FORMAT;                                                        
+                                                                                
+ %DECLARE $IS_CHAR_FORMAT ENTRY;                                                
+ %$IS_CHAR_FORMAT: PROCEDURE(VALUE) RETURNS (CHAR);                             
+ DECLARE VALUE      CHAR;                                                       
+ RETURN ( VALUE!!' = '!!$CHAR_FORMAT );                                         
+ %END $IS_CHAR_FORMAT;                                                          
+                                                                                
+ %DECLARE TYPE_GEOS_STRUCTNR_PIC CHAR;                                          
+ %TYPE_GEOS_STRUCTNR_PIC = 'PIC ''(5)9''';                                      
+ %DECLARE TYPE_GEOS_STRUCTLENGTH_PIC CHAR;                                      
+ %TYPE_GEOS_STRUCTLENGTH_PIC = 'PIC ''(5)9''';                                  
+ %DECLARE TYPE_GEOS_FIELDLENGTH_PIC CHAR;                                       
+ %TYPE_GEOS_FIELDLENGTH_PIC = 'PIC ''999''';                                    
+ %DECLARE TYPE_GEOS_INDICATORLENGTH_# CHAR;                                     
+ %TYPE_GEOS_INDICATORLENGTH_# = 'CHAR (3)';                                     
+ %DECLARE INIT_GEOS_STRUCTNR_PIC CHAR;                                          
+ %INIT_GEOS_STRUCTNR_PIC = '0';                                                 
+ %DECLARE TYPE_GEOS_STRUCTNR_CHAR CHAR;                                         
+ %TYPE_GEOS_STRUCTNR_CHAR= 'CHAR (5)';                                          
+ %DECLARE TYPE_GEOS_STRUCTNR_VCHAR CHAR;                                        
+ %TYPE_GEOS_STRUCTNR_VCHAR= 'CHAR (5) VAR';                                     
+ %DECLARE INIT_GEOS_STRUCTNR_VCHAR CHAR;                                        
+ %INIT_GEOS_STRUCTNR_VCHAR= '''''';                                             
+ %DECLARE TYPE_GEOS_STRUCTNR_BIN  CHAR;                                         
+ %TYPE_GEOS_STRUCTNR_BIN = 'BINARY FIXED ( 15, 0 )';                            
+ %DECLARE INIT_GEOS_STRUCTNR_BIN  CHAR;                                         
+ %INIT_GEOS_STRUCTNR_BIN = '0';                                                 
+ %DECLARE DP_MANDANT_TYPE         CHAR;                                         
+ %DP_MANDANT_TYPE        = 'CHAR (8) VAR';                                      
+ %DECLARE TYPE_LISTNAME_FIX       CHAR;                                         
+ %TYPE_LISTNAME_FIX      = 'CHAR (25) ';                                        
+ %DECLARE TYPE_LISTNAME_VAR       CHAR;                                         
+ %TYPE_LISTNAME_VAR      = TYPE_LISTNAME_FIX !! ' VAR';                         
+ %DECLARE SURROGAT_LEN           FIXED;                                         
+ %SURROGAT_LEN           = 16             ;                                     
+ %DECLARE TYPE_SURROGAT           CHAR;                                         
+ %TYPE_SURROGAT          = 'CHAR ('!!SURROGAT_LEN!!') VAR';                     
+ %DECLARE HT_LEN                 FIXED;                                         
+ %HT_LEN                 = 32765          ;                                     
+                                                                                
+ %DECLARE DP_FILE_TYPE            CHAR;                                         
+ %DP_FILE_TYPE           = 'CHAR (3)';                                          
+ %DECLARE DP_FILE_TYPE_DDL        CHAR;                                         
+ %DP_FILE_TYPE_DDL       = '''DDL''';                                           
+ %DECLARE DP_FILE_TYPE_VONBIS     CHAR;                                         
+ %DP_FILE_TYPE_VONBIS    = '''VB''';                                            
+ %DECLARE DP_FILE_TYPE_ZUS        CHAR;                                         
+ %DP_FILE_TYPE_ZUS       = '''ZUS''';                                           
+ %DECLARE DP_FILE_TYPE_DATA       CHAR;                                         
+ %DP_FILE_TYPE_DATA      = '''DA''';                                            
+ %DECLARE DP_FILE_TYPE_REPORT     CHAR;                                         
+ %DP_FILE_TYPE_REPORT    = '''REP''';                                           
+ %DECLARE DP_MAND_ID              CHAR;                                         
+ %DP_MAND_ID             = '''MAND_ID''';                                       
+ %DECLARE $HIST_TST_AB             CHAR;                                        
+ %$HIST_TST_AB            = '''HIST_TST_AB''';                                  
+ %DECLARE $HIST_TST_BIS            CHAR;                                        
+ %$HIST_TST_BIS           = '''HIST_TST_BIS''';                                 
+ %DECLARE TEXT_SYSSTATUS          CHAR;                                         
+ %TEXT_SYSSTATUS         = '''SYSSTATUS''';                                     
+ %DECLARE VALUE_SYSSTATUS_0        CHAR;                                        
+ %VALUE_SYSSTATUS_0      = '0';                                                 
+                                                                                
+ %DECLARE REPORT2ALL               CHAR ;                                       
+ %REPORT2ALL             = '-1';                                                
+ %DECLARE REC_PART1                FIXED;                                       
+ %REC_PART1              =   1 ;                                                
+ %DECLARE REC_GEOSDATA             FIXED;                                       
+ %REC_GEOSDATA           =   2 ;                                                
+ %DECLARE REC_PART2                FIXED;                                       
+ %REC_PART2              =   3 ;                                                
+                                                                                
+ %DECLARE MLISTNAME_SQLTST        CHAR;                                         
+ %MLISTNAME_SQLTST       = '''SQLTST''';                                        
+ %DECLARE MLISTNAME_IOSTRUCT      CHAR;                                         
+ %MLISTNAME_IOSTRUCT     = '''IOSTRUCT''';                                      
+ %DECLARE MLISTNAME_COLNAME       CHAR;                                         
+ %MLISTNAME_COLNAME      = '''COLNAME''';                                       
+ %DECLARE MLISTNAME_KOMPORDER     CHAR;                                         
+ %MLISTNAME_KOMPORDER    = '''KOMPORDER''';                                     
+ %DECLARE MLISTNAME_OBJEKTE       CHAR;                                         
+ %MLISTNAME_OBJEKTE      = '''OBJEKTE''';                                       
+ %DECLARE MLISTNAME_MANDANTEN     CHAR;                                         
+ %MLISTNAME_MANDANTEN    = '''MANDANTEN''';                                     
+ %DECLARE MLISTNAME_VONBIS        CHAR;                                         
+ %MLISTNAME_VONBIS       = '''VONBIS''';                                        
+ %DECLARE MLISTNAME_MANDCOL       CHAR;                                         
+ %MLISTNAME_MANDCOL      = '''MANDCOL''';                                       
+ %DECLARE MLISTNAME_ZUS           CHAR;                                         
+ %MLISTNAME_ZUS          = '''ZUS''';                                           
+ %DECLARE MLISTNAME_HEADER        CHAR;                                         
+ %MLISTNAME_HEADER       = '''HEADER''';                                        
+ %DECLARE MLISTNAME_TRAILER       CHAR;                                         
+ %MLISTNAME_TRAILER      = '''TRAILER''';                                       
+                                                                                
+ %DECLARE ZUS_HEUTE_KEYWORD       CHAR;                                         
+ %ZUS_HEUTE_KEYWORD        = '''HEUTE''';                                       
+ %DECLARE ZUS_ERSTTAG_KEYWORD       CHAR;                                       
+ %ZUS_ERSTTAG_KEYWORD      = '''ERSTTAG''';                                     
+ %DECLARE ZUS_GESTERN_KEYWORD       CHAR;                                       
+ %ZUS_GESTERN_KEYWORD      = '''GESTERN''';                                     
+ %DECLARE ZUS_MORGEN_KEYWORD       CHAR;                                        
+ %ZUS_MORGEN_KEYWORD       = '''MORGEN''';                                      
+ %DECLARE ZUS_NEUJAHR_KEYWORD       CHAR;                                       
+ %ZUS_NEUJAHR_KEYWORD      = '''NEUJAHR''';                                     
+ %DECLARE ZUS_ULTIMO_KEYWORD       CHAR;                                        
+ %ZUS_ULTIMO_KEYWORD       = '''ULTIMO''';                                      
+ %DECLARE ZUS_ULTIMO2_KEYWORD       CHAR;                                       
+ %ZUS_ULTIMO2_KEYWORD      = '''ULTIMO2''';                                     
+                                                                                
+ %DECLARE VLK_OBJEKTQUELLE        CHAR;                                         
+ %VLK_OBJEKTQUELLE       = '''OBJEKTQUELLE''';                                  
+                                                                                
+ %DECLARE EXTENSION_IND_VAR       CHAR;                                         
+ %EXTENSION_IND_VAR      = '''_IND''';                                          
+                                                                                
+ %DECLARE BOOLEAN                 CHAR;                                         
+ %BOOLEAN                = 'BIT (1)';                                           
+ %DECLARE TRUE                    CHAR;                                         
+ %TRUE                   = '''1''B';                                            
+ %DECLARE FALSE                   CHAR;                                         
+ %FALSE                  = '''0''B';                                            
+ %DECLARE YES                     CHAR;                                         
+ %YES                    = '''J''';                                             
+ %DECLARE NO                      CHAR;                                         
+ %NO                     = '''N''';                                             
+ %DECLARE UEBERLAUF_DATA          CHAR;                                         
+ %UEBERLAUF_DATA         = '''1''';                                             
+ %DECLARE RUNTYPE_ALLES           CHAR;                                         
+ %RUNTYPE_ALLES          = YES    ;                                             
+ %DECLARE RUNTYPE_DELTA           CHAR;                                         
+ %RUNTYPE_DELTA          = NO     ;                                             
+                                                                                
+ %DECLARE STRAT_KEYSIZE   FIXED;                                                
+ %STRAT_KEYSIZE   = 4;                                                          
+                                                                                
+ %DECLARE PACKEDDATA_CONT FIXED;                                                
+ %PACKEDDATA_CONT = 0;                                                          
+                                                                                
+ %DECLARE PACKEDDATA_NEWSTRUCT FIXED;                                           
+ %PACKEDDATA_NEWSTRUCT = 4;                                                     
+                                                                                
+ %DECLARE PACKEDDATA_EOD  FIXED;                                                
+ %PACKEDDATA_EOD  = 8;                                                          
+                                                                                
+ %DECLARE PACKEDDATA_ERR  FIXED;                                                
+ %PACKEDDATA_ERR  = 12;                                                         
+                                                                                
+ %DECLARE $RC_OK           FIXED;                                               
+ %$RC_OK           =  0;                                                        
+                                                                                
+ %DECLARE $RC_WARNING      FIXED;                                               
+ %$RC_WARNING      =  4;                                                        
+                                                                                
+ %DECLARE $RC_ERROR_DATA   FIXED;                                               
+ %$RC_ERROR_DATA   =  8;                                                        
+                                                                                
+ %DECLARE $RC_ERROR_INTERNAL  FIXED;                                            
+ %$RC_ERROR_INTERNAL   = 12;                                                    
+                                                                                
+ %DECLARE STRSHORT        CHAR ;                                                
+ %STRSHORT        = '''0''';                                                    
+                                                                                
+ %DECLARE STRLONG         CHAR ;                                                
+ %STRLONG         = '''1''';                                                    
+                                                                                
+ %DECLARE STRDOUBLE       CHAR ;                                                
+ %STRDOUBLE       = '''2''';                                                    
+                                                                                
+ %DECLARE STRTIME         CHAR ;                                                
+ %STRTIME         = '''3''';                                                    
+                                                                                
+ %DECLARE STRDATE         CHAR ;                                                
+ %STRDATE         = '''4''';                                                    
+                                                                                
+ %DECLARE STRDATETIME     CHAR ;                                                
+ %STRDATETIME     = '''5''';                                                    
+                                                                                
+ %DECLARE STRCHAR         CHAR ;                                                
+ %STRCHAR         = '''6''';                                                    
+                                                                                
+ %DECLARE STRSTRING       CHAR ;                                                
+ %STRSTRING       = '''7''';                                                    
+                                                                                
+ %DECLARE STRKEY          CHAR ;                                                
+ %STRKEY          = '''8''';                                                    
+                                                                                
+ %DECLARE STRSURROGAT     CHAR ;                                                
+ %STRSURROGAT     = '''9''';                                                    
+                                                                                
+ %DECLARE STRLONGSTRING   CHAR ;                                                
+ %STRLONGSTRING   = '''A''';                                                    
+                                                                                
+ %DECLARE STRPOLY         CHAR ;                                                
+ %STRPOLY         = '''C''';                                                    
+                                                                                
+ %DECLARE DEFAULT_VALUE_$    CHAR ;                                             
+ %DEFAULT_VALUE_$   = '''D''';                                                  
+                                                                                
+ %DECLARE MINIMUM_VALUE_$    CHAR ;                                             
+ %MINIMUM_VALUE_$   = '''M''';                                                  
+                                                                                
+ %DECLARE MAXIMUM_VALUE_$    CHAR ;                                             
+ %MAXIMUM_VALUE_$   = '''X''';                                                  
+                                                                                
+ %DECLARE NULL_VALUE_$       CHAR ;                                             
+ %NULL_VALUE_$      = '''N''';                                                  
+                                                                                
+ %DECLARE VALUE_EXISTS_$     CHAR ;                                             
+ %VALUE_EXISTS_$    = '''V''';                                                  
+                                                                                
+ %DECLARE DEFAULT_VALUE_#    CHAR ;                                             
+ %DEFAULT_VALUE_#   = '''DDD''';                                                
+                                                                                
+ %DECLARE MINIMUM_VALUE_#    CHAR ;                                             
+ %MINIMUM_VALUE_#   = '''MMM''';                                                
+                                                                                
+ %DECLARE MAXIMUM_VALUE_#    CHAR ;                                             
+ %MAXIMUM_VALUE_#   = '''XXX''';                                                
+                                                                                
+ %DECLARE NULL_VALUE_#       CHAR ;                                             
+ %NULL_VALUE_#      = '''NNN''';                                                
+                                                                                
+ %DECLARE MAX_OBJECTS       FIXED ;                                             
+ %MAX_OBJECTS       = 999      ;                                                
+                                                                                
+ %DECLARE MAX_MANDANT       FIXED ;                                             
+ %MAX_MANDANT       = 99       ;                                                
+                                                                                
+ %DECLARE SQL_DATE          FIXED ;                                             
+ %SQL_DATE          = 384      ;                                                
+                                                                                
+ %DECLARE SQL_DATE_NULL     FIXED ;                                             
+ %SQL_DATE_NULL     = 385      ;                                                
+                                                                                
+ %DECLARE SQL_TIME          FIXED ;                                             
+ %SQL_TIME          = 388      ;                                                
+                                                                                
+ %DECLARE SQL_TIME_NULL     FIXED ;                                             
+ %SQL_TIME_NULL     = 389      ;                                                
+                                                                                
+ %DECLARE SQL_DATETIME      FIXED ;                                             
+ %SQL_DATETIME      = 392      ;                                                
+                                                                                
+ %DECLARE SQL_DATETIME_NULL FIXED ;                                             
+ %SQL_DATETIME_NULL = 393      ;                                                
+                                                                                
+ %DECLARE SQL_VARCHAR       FIXED ;                                             
+ %SQL_VARCHAR       = 448      ;                                                
+                                                                                
+ %DECLARE SQL_VARCHAR_NULL  FIXED ;                                             
+ %SQL_VARCHAR_NULL  = 449      ;                                                
+                                                                                
+ %DECLARE SQL_FIXSTRING     FIXED ;                                             
+ %SQL_FIXSTRING     = 452      ;                                                
+                                                                                
+ %DECLARE SQL_FIXSTRING_NULL  FIXED ;                                           
+ %SQL_FIXSTRING_NULL   = 453      ;                                             
+                                                                                
+ %DECLARE SQL_LONGSTRING    FIXED ;                                             
+ %SQL_LONGSTRING    = 456      ;                                                
+                                                                                
+ %DECLARE SQL_LONGSTRING_NULL FIXED ;                                           
+ %SQL_LONGSTRING_NULL  = 457      ;                                             
+                                                                                
+ %DECLARE SQL_STRING        FIXED ;                                             
+ %SQL_STRING        = 460      ;                                                
+                                                                                
+ %DECLARE SQL_STRING_NULL     FIXED ;                                           
+ %SQL_STRING_NULL      = 461      ;                                             
+                                                                                
+ %DECLARE SQL_FLOAT         FIXED ;                                             
+ %SQL_FLOAT         = 480      ;                                                
+                                                                                
+ %DECLARE SQL_FLOAT_NULL      FIXED ;                                           
+ %SQL_FLOAT_NULL       = 481      ;                                             
+                                                                                
+ %DECLARE SQL_DECIMAL       FIXED ;                                             
+ %SQL_DECIMAL       = 484      ;                                                
+                                                                                
+ %DECLARE SQL_DECIMAL_NULL    FIXED ;                                           
+ %SQL_DECIMAL_NULL     = 485      ;                                             
+                                                                                
+ %DECLARE SQL_INTEGER       FIXED ;                                             
+ %SQL_INTEGER       = 496      ;                                                
+                                                                                
+ %DECLARE SQL_INTEGER_NULL  FIXED ;                                             
+ %SQL_INTEGER_NULL  = 497      ;                                                
+                                                                                
+ %DECLARE SQL_SMALLINT        FIXED ;                                           
+ %SQL_SMALLINT         = 500      ;                                             
+                                                                                
+ %DECLARE SQL_SMALLINT_NULL   FIXED ;                                           
+ %SQL_SMALLINT_NULL    = 501      ;                                             
+                                                                                
+ /*******************************************************************/          
+ /***  PREPROCESSOR ROUTINEN                                      ***/          
+ /*******************************************************************/          
+                                                                                
+ %DECLARE IS_NUMERIC       ENTRY;                                               
+ %IS_NUMERIC  : PROCEDURE(VALUE) RETURNS (CHAR);                                
+ DECLARE VALUE      CHAR;                                                       
+ RETURN ( ' ( '!!VALUE!!' ^= ''''   & ' !!                                      
+          ' VERIFY ( '!!VALUE!!' , ''0123456789'' ) = 0 ) ' );                  
+ %END IS_NUMERIC;                                                               
+                                                                                
+ %DECLARE IS_INDICATOR     ENTRY;                                               
+ %IS_INDICATOR: PROCEDURE(VALUE) RETURNS (CHAR);                                
+ DECLARE VALUE      CHAR;                                                       
+ RETURN ( ' ( '!!VALUE!!' = '!!DEFAULT_VALUE_$!!' ! '                           
+               !!VALUE!!' = '!!MINIMUM_VALUE_$!!' ! '                           
+               !!VALUE!!' = '!!MAXIMUM_VALUE_$!!' ! '                           
+               !!VALUE!!' = '!!NULL_VALUE_$!!' ! '                              
+               !!VALUE!!' = '!!DEFAULT_VALUE_#!!' ! '                           
+               !!VALUE!!' = '!!MINIMUM_VALUE_#!!' ! '                           
+               !!VALUE!!' = '!!MAXIMUM_VALUE_#!!' ! '                           
+               !!VALUE!!' = '!!NULL_VALUE_#!!' ) ');                            
+ %END IS_INDICATOR;                                                             
+                                                                                
+ %DECLARE IS_STRUCTURE_BEGIN ENTRY;                                             
+ %IS_STRUCTURE_BEGIN: PROCEDURE(VALUE) RETURNS (CHAR);                          
+ DECLARE VALUE      CHAR;                                                       
+ RETURN ( ' ( '!!$IS_BINARY_FORMAT(VALUE)!!' ! '!!                              
+                 $IS_CHAR_FORMAT(VALUE)!!' ) ' );                               
+ %END IS_STRUCTURE_BEGIN;                                                       
+                                                                                

@@ -1,0 +1,390 @@
+1/*-------------------------------------------------------------------          
+ !                         File - Information                                   
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  PROJECT     :   PSK/BAWAG GEOS - DATENPOOL I                                
+ !                                                                              
+ !  FILE        :   CWGSDE4                                                     
+ !                                                                              
+ !  DESCRIPTION :   GENERAL UTILITIES                                           
+ !                                                                              
+ !  AUTHOR      :   W.BALLAUER                                                  
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                          Modification History                                
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !  01.03.02    :   creation                                                    
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+ !--------------------------------------------------------------------          
+ !                                                                              
+  --------------------------------------------------------------------*/        
+                                                                                
+ %DECLARE $EC_FORMAT_LONG      FIXED;                                           
+ %$EC_FORMAT_LONG      = 1;                                                     
+                                                                                
+ %DECLARE $EC_FORMAT_SHORT     FIXED;                                           
+ %$EC_FORMAT_SHORT     = 2;                                                     
+                                                                                
+ %DECLARE $EC_FORMAT_DATE      FIXED;                                           
+ %$EC_FORMAT_DATE      = 3;                                                     
+                                                                                
+ %DECLARE $EC_FORMAT_FLOAT     FIXED;                                           
+ %$EC_FORMAT_FLOAT     = 4;                                                     
+                                                                                
+ %DECLARE $EC_FORMAT_TIME      FIXED;                                           
+ %$EC_FORMAT_TIME      = 5;                                                     
+                                                                                
+ %DECLARE $EC_FORMAT_DATETIME  FIXED;                                           
+ %$EC_FORMAT_DATETIME  = 6;                                                     
+                                                                                
+ %DECLARE $EC_FORMAT_CHAR      FIXED;                                           
+ %$EC_FORMAT_CHAR      = 7;                                                     
+                                                                                
+ %DECLARE $EC_FORMAT_VARCHAR   FIXED;                                           
+ %$EC_FORMAT_VARCHAR   = 8;                                                     
+                                                                                
+ %DECLARE $EC_FORMAT_DECIMAL   FIXED;                                           
+ %$EC_FORMAT_DECIMAL   = 9;                                                     
+                                                                                
+ %DECLARE $EC_HEADER_READ      FIXED;                                           
+ %$EC_HEADER_READ      = 10;                                                    
+                                                                                
+ %DECLARE $EC_HEADER_WRITE     FIXED;                                           
+ %$EC_HEADER_WRITE     = 11;                                                    
+                                                                                
+ %DECLARE $EC_TRAILER_READ      FIXED;                                          
+ %$EC_TRAILER_READ      = 12;                                                   
+                                                                                
+ %DECLARE $EC_TRAILER_WRITE     FIXED;                                          
+ %$EC_TRAILER_WRITE     = 13;                                                   
+                                                                                
+ %DECLARE $EC_VONBIS_READ       FIXED;                                          
+ %$EC_VONBIS_READ       = 14;                                                   
+                                                                                
+ %DECLARE $EC_VONBIS_WRITE      FIXED;                                          
+ %$EC_VONBIS_WRITE      = 15;                                                   
+                                                                                
+ %DECLARE $EC_GET_VERSION       FIXED;                                          
+ %$EC_GET_VERSION       = 16;                                                   
+                                                                                
+ %DECLARE $EC_PARSE_VALUE       FIXED;                                          
+ %$EC_PARSE_VALUE       = 17;                                                   
+                                                                                
+ %DECLARE $EC_STRIP_VALUE       FIXED;                                          
+ %$EC_STRIP_VALUE       = 18;                                                   
+                                                                                
+ %DECLARE $EC_MALLOC            FIXED;                                          
+ %$EC_MALLOC            = 19;                                                   
+                                                                                
+ %DECLARE $EC_MFREE             FIXED;                                          
+ %$EC_MFREE             = 20;                                                   
+                                                                                
+ %DECLARE $EC_MLISTADD          FIXED;                                          
+ %$EC_MLISTADD          = 21;                                                   
+                                                                                
+ %DECLARE $EC_MLISTSEARCH       FIXED;                                          
+ %$EC_MLISTSEARCH       = 22;                                                   
+                                                                                
+ %DECLARE $EC_SLISTSEARCH       FIXED;                                          
+ %$EC_SLISTSEARCH       = 23;                                                   
+                                                                                
+ %DECLARE $EC_SLISTSEARCHDATA   FIXED;                                          
+ %$EC_SLISTSEARCHDATA   = 24;                                                   
+                                                                                
+ %DECLARE $EC_SLISTNEXTDATA     FIXED;                                          
+ %$EC_SLISTNEXTDATA     = 25;                                                   
+                                                                                
+ %DECLARE $EC_SLISTNEXT         FIXED;                                          
+ %$EC_SLISTNEXT         = 26;                                                   
+                                                                                
+ %DECLARE $EC_SLISTFIRST        FIXED;                                          
+ %$EC_SLISTFIRST        = 27;                                                   
+                                                                                
+ %DECLARE $EC_MLISTNEXT         FIXED;                                          
+ %$EC_MLISTNEXT         = 28;                                                   
+                                                                                
+ %DECLARE $EC_SLISTPREVDATA     FIXED;                                          
+ %$EC_SLISTPREVDATA     = 29;                                                   
+                                                                                
+ %DECLARE $EC_SLISTSETDATA      FIXED;                                          
+ %$EC_SLISTSETDATA      = 30;                                                   
+                                                                                
+ %DECLARE $EC_SLISTGETDATA      FIXED;                                          
+ %$EC_SLISTGETDATA      = 31;                                                   
+                                                                                
+ %DECLARE $EC_FREEHLIST         FIXED;                                          
+ %$EC_FREEHLIST         = 32;                                                   
+                                                                                
+ %DECLARE $EC_FREESLIST         FIXED;                                          
+ %$EC_FREESLIST         = 33;                                                   
+                                                                                
+ %DECLARE $EC_FREEMLIST         FIXED;                                          
+ %$EC_FREEMLIST         = 34;                                                   
+                                                                                
+ %DECLARE $EC_REPORTLIST        FIXED;                                          
+ %$EC_REPORTLIST        = 35;                                                   
+                                                                                
+ %DECLARE $EC_FORMAT_SIGNED    FIXED;                                           
+ %$EC_FORMAT_SIGNED     = 36;                                                   
+                                                                                
+ %DECLARE $EC_FORMAT_PACKED    FIXED;                                           
+ %$EC_FORMAT_PACKED     = 37;                                                   
+                                                                                
+ DCL WCGSDE4 EXTERNAL ENTRY ( POINTER )                                         
+                    RETURNS ( BIN FIXED ( 15 ) );                               
+                                                                                
+ /* PARAMETER STRUCTURE FOR REPORTLIST              */                          
+ DCL 1 PARAM4REPORTLIST_STR         BASED,                                      
+     5 INPUT,                                                                   
+        10 REPORTLIST_ENTRYCODE            BIN FIXED ( 15 ) ,                   
+        10 REPORTLIST_PHLIST               POINTER ,                            
+        10 REPORTLIST_REPORT_FILE          FILE VARIABLE;                       
+                                                                                
+ /* PARAMETER STRUCTURE FOR FREEMLIST               */                          
+ DCL 1 PARAM4FREEMLIST_STR          BASED,                                      
+     5 INPUT,                                                                   
+        10 FREEMLIST_ENTRYCODE             BIN FIXED ( 15 ) ,                   
+        10 FREEMLIST_PHLIST                POINTER ,                            
+        10 FREEMLIST_BCLEARSLIST           BOOLEAN ,                            
+     5 INOUT ,                                                                  
+        10 FREEMLIST_PMLIST                POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR FREESLIST               */                          
+ DCL 1 PARAM4FREESLIST_STR          BASED,                                      
+     5 INPUT,                                                                   
+        10 FREESLIST_ENTRYCODE             BIN FIXED ( 15 ) ,                   
+        10 FREESLIST_PMLIST                POINTER ,                            
+     5 INOUT ,                                                                  
+        10 FREESLIST_PSLIST                POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR FREEHLIST               */                          
+ DCL 1 PARAM4FREEHLIST_STR          BASED,                                      
+     5 INPUT,                                                                   
+        10 FREEHLIST_ENTRYCODE             BIN FIXED ( 15 ) ,                   
+     5 INOUT ,                                                                  
+        10 FREEHLIST_PHLIST                POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR SLISTGETDATA            */                          
+ DCL 1 PARAM4SLISTGETDATA_STR       BASED,                                      
+     5 INPUT,                                                                   
+        10 SLISTGETDATA_ENTRYCODE          BIN FIXED ( 15 ) ,                   
+        10 SLISTGETDATA_PSLIST             POINTER,                             
+     5 OUTPUT,                                                                  
+        10 SLISTGETDATA_PDATA              POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR SLISTSETDATA            */                          
+ DCL 1 PARAM4SLISTSETDATA_STR       BASED,                                      
+     5 INPUT,                                                                   
+        10 SLISTSETDATA_ENTRYCODE          BIN FIXED ( 15 ) ,                   
+        10 SLISTSETDATA_PSLIST             POINTER,                             
+        10 SLISTSETDATA_PDATA              POINTER,                             
+     5 OUTPUT,                                                                  
+        10 SLISTSETDATA_PSLIST_UPD         POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR SLISTPREVDATA           */                          
+ DCL 1 PARAM4SLISTPREVDATA_STR      BASED,                                      
+     5 INPUT,                                                                   
+        10 SLISTPREVDATA_ENTRYCODE         BIN FIXED ( 15 ) ,                   
+        10 SLISTPREVDATA_PMLIST            POINTER,                             
+        10 SLISTPREVDATA_PSLIST            POINTER,                             
+     5 OUTPUT,                                                                  
+        10 SLISTPREVDATA_PDATA             POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR MLISTNEXT               */                          
+ DCL 1 PARAM4MLISTNEXT_STR          BASED,                                      
+     5 INPUT,                                                                   
+        10 MLISTNEXT_ENTRYCODE             BIN FIXED ( 15 ) ,                   
+        10 MLISTNEXT_PHLIST                POINTER,                             
+        10 MLISTNEXT_PMLIST                POINTER,                             
+     5 OUTPUT,                                                                  
+        10 MLISTNEXT_PMLIST_NEXT           POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR SLISTFIRST              */                          
+ DCL 1 PARAM4SLISTFIRST_STR         BASED,                                      
+     5 INPUT,                                                                   
+        10 SLISTFIRST_ENTRYCODE            BIN FIXED ( 15 ) ,                   
+        10 SLISTFIRST_PMLIST               POINTER,                             
+     5 OUTPUT,                                                                  
+        10 SLISTFIRST_PSLIST               POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR SLISTNEXT               */                          
+ DCL 1 PARAM4SLISTNEXT_STR          BASED,                                      
+     5 INPUT,                                                                   
+        10 SLISTNEXT_ENTRYCODE             BIN FIXED ( 15 ) ,                   
+        10 SLISTNEXT_PMLIST                POINTER,                             
+        10 SLISTNEXT_PSLIST                POINTER,                             
+     5 OUTPUT,                                                                  
+        10 SLISTNEXT_PSLIST_NEXT           POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR SLISTNEXTDATA           */                          
+ DCL 1 PARAM4SLISTNEXTDATA_STR      BASED,                                      
+     5 INPUT,                                                                   
+        10 SLISTNEXTDATA_ENTRYCODE         BIN FIXED ( 15 ) ,                   
+        10 SLISTNEXTDATA_PMLIST            POINTER,                             
+        10 SLISTNEXTDATA_PSLIST            POINTER,                             
+     5 OUTPUT,                                                                  
+        10 SLISTNEXTDATA_PDATA             POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR SLISTSEARCHDATA         */                          
+ DCL 1 PARAM4SLISTSEARCHDATA_STR    BASED,                                      
+     5 INPUT,                                                                   
+        10 SLISTSEARCHDATA_ENTRYCODE       BIN FIXED ( 15 ) ,                   
+        10 SLISTSEARCHDATA_PHLIST          POINTER,                             
+        10 SLISTSEARCHDATA_MLISTNAME       TYPE_LISTNAME_VAR,                   
+        10 SLISTSEARCHDATA_SLISTNAME       TYPE_LISTNAME_VAR,                   
+     5 OUTPUT,                                                                  
+        10 SLISTSEARCHDATA_PDATA           POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR SLISTSEARCH   FUNCTIONS */                          
+ DCL 1 PARAM4SLISTSEARCH_STR        BASED,                                      
+     5 INPUT,                                                                   
+        10 SLISTSEARCH_ENTRYCODE           BIN FIXED ( 15 ) ,                   
+        10 SLISTSEARCH_PSLIST              POINTER,                             
+        10 SLISTSEARCH_SLISTNAME           TYPE_LISTNAME_VAR,                   
+        10 SLISTSEARCH_BLIKE               BOOLEAN          ,                   
+     5 OUTPUT,                                                                  
+        10 SLISTSEARCH_SLIST_FOUND         POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR MLISTSEARCH   FUNCTIONS */                          
+ DCL 1 PARAM4MLISTSEARCH_STR        BASED,                                      
+     5 INPUT,                                                                   
+        10 MLISTSEARCH_ENTRYCODE           BIN FIXED ( 15 ) ,                   
+        10 MLISTSEARCH_PMLIST              POINTER,                             
+        10 MLISTSEARCH_MLISTNAME           TYPE_LISTNAME_VAR,                   
+        10 MLISTSEARCH_BLIKE               BOOLEAN          ,                   
+     5 OUTPUT,                                                                  
+        10 MLISTSEARCH_MLIST_FOUND         POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR MLISTADD      FUNCTIONS */                          
+ DCL 1 PARAM4MLISTADD_STR          BASED,                                       
+     5 INPUT,                                                                   
+        10 MLISTADD_ENTRYCODE              BIN FIXED ( 15 ) ,                   
+        10 MLISTADD_PHLIST                 POINTER,                             
+        10 MLISTADD_MLISTNAME              TYPE_LISTNAME_VAR,                   
+        10 MLISTADD_SLISTNAME              TYPE_LISTNAME_VAR,                   
+        10 MLISTADD_PDATA                  POINTER ,                            
+     5 OUTPUT,                                                                  
+        10 MLISTADD_MLIST                  POINTER ;                            
+                                                                                
+ /* PARAMETER STRUCTURE FOR DO_FORMAT_... FUNCTIONS */                          
+ DCL 1 PARAM4FORMAT_STR             BASED,                                      
+     5 INPUT,                                                                   
+        10 FORMAT_ENTRYCODE                BIN FIXED ( 15 ) ,                   
+        10 FORMAT_PTR_SQL_DATA             POINTER,                             
+        10 FORMAT_SOURCE_FORMAT            CHAR      ( 5  ) ,                   
+        10 FORMAT_TARGET_FORMAT            CHAR      ( 5  ) ,                   
+        10 FORMAT_DATA_LEN                 BIN FIXED ( 15 ) ,                   
+        10 FORMAT_STRAT_DATA_LEN           BIN FIXED ( 15 ) ,                   
+        10 FORMAT_INDICATOR                CHAR      ( 1  ) ,                   
+        10 FORMAT_NULLSYMBOL               CHAR      ( 1  ) ,                   
+        10 FORMAT_VALUESYMBOL              CHAR      ( 1  ) ,                   
+        10 FORMAT_DELIMITER                CHAR      ( 1  ) ,                   
+        10 FORMAT_ISSURROGAT               BOOLEAN          ,                   
+        10 FORMAT_ISKEYFIELD               BOOLEAN          ,                   
+     /* FORMAT_PTR_DATA_RECORD POINTS TO FORMATTED DATAFIELD */                 
+     5 INOUT ,                                                                  
+        10 FORMAT_PTR_DATA_RECORD          POINTER,                             
+     5 OUTPUT,                                                                  
+        10 FORMAT_DATAFIELD_LENGTH         BIN FIXED ( 15 ),                    
+        10 FORMAT_INDICATOR_LENGTH         BIN FIXED ( 15 );                    
+                                                                                
+ %DECLARE $H_MARKER CHAR;                                                       
+ %$H_MARKER = '''000000''X';                                                    
+                                                                                
+ %DECLARE $T_MARKER CHAR;                                                       
+ %$T_MARKER = '''FFFFFF''X';                                                    
+                                                                                
+ /* PARAMETER STRUCTURE FOR CREATE_HEADER FUNCTIONS */                          
+ DCL 1 PARAM4HEADER_STR             BASED,                                      
+     5 INOUT,                                                                   
+        10 HEADER_ENTRYCODE                BIN FIXED ( 15 ) ,                   
+        10 HEADER_VIEWNAME                 CHAR      ( 18 )  VAR,               
+        10 HEADER_TABLENAME                CHAR      ( 18 )  VAR,               
+        10 HEADER_RUNTYPE                  CHAR      ( 1  )  VAR,               
+        10 HEADER_ART                      CHAR      ( 4  )  VAR,               
+        10 HEADER_MANDANT                  DP_MANDANT_TYPE      ,               
+        10 HEADER_MINTST                   CHAR      ( 26 )  VAR,               
+        10 HEADER_LOGTIME                  CHAR      ( 23 )  VAR,               
+        10 HEADER_PKFIELDS                 CHAR      ( 80 )  VAR,               
+        10 HEADER_RECORD                   CHAR      ( HT_LEN ) VAR;            
+                                                                                
+ /* PARAMETER STRUCTURE FOR CREATE_TRAILER FUNCTIONS */                         
+ DCL 1 PARAM4TRAILER_STR            BASED,                                      
+     5 INOUT,                                                                   
+        10 TRAILER_ENTRYCODE               BIN FIXED ( 15 ) ,                   
+        10 TRAILER_RECORD_COUNTER          BIN FIXED ( 31 ) ,                   
+        10 TRAILER_MAXTST                  CHAR      ( 26 )  VAR,               
+        10 TRAILER_RECORD                  CHAR      ( HT_LEN ) VAR;            
+                                                                                
+ /* PARAMETER STRUCTURE FOR CREATE_VONBIS  FUNCTIONS */                         
+ DCL 1 PARAM4VONBIS_STR             BASED,                                      
+     5 INOUT,                                                                   
+        10 VONBIS_ENTRYCODE               BIN FIXED ( 15 ) ,                    
+        10 VONBIS_COLNAME                 CHAR      ( 30 ) ,                    
+        10 VONBIS_VON                     BIN FIXED ( 15 ) ,                    
+        10 VONBIS_BIS                     BIN FIXED ( 15 ) ,                    
+        10 VONBIS_RECORD                  CHAR      ( 255 ) VAR;                
+                                                                                
+ /* PARAMETER STRUCTURE FOR GET_VERSION    FUNCTIONS */                         
+ DCL 1 PARAM4VERSION_STR            BASED,                                      
+     5 INOUT,                                                                   
+        10 VERSION_ENTRYCODE              BIN FIXED ( 15 ) ,                    
+        10 VERSION_MODULE                 CHAR      ( 255 ) VAR;                
+                                                                                
+ /* PARAMETER STRUCTURE FOR PARSE_VALUE    FUNCTIONS */                         
+ DCL 1 PARAM4PARSE_STR              BASED,                                      
+     5 INPUT,                                                                   
+        10 PARSE_ENTRYCODE                BIN FIXED ( 15 ) ,                    
+        10 PARSE_STRING2PARSE             CHAR      ( 255 ) VAR,                
+        10 PARSE_STRING_DEL               CHAR      (  10 ) VAR,                
+     5 INOUT,                                                                   
+        10 PARSE_STRING_POS               BIN FIXED ( 15 ) ,                    
+        10 PARSE_STRING_TEXT              CHAR      ( 255 ) VAR,                
+     5 OUTPUT,                                                                  
+        10 PARSE_STRING_ENDE              BOOLEAN;                              
+                                                                                
+ /* PARAMETER STRUCTURE FOR STRIP          FUNCTIONS */                         
+ DCL 1 PARAM4STRIP_STR              BASED,                                      
+     5 INOUT,                                                                   
+        10 STRIP_ENTRYCODE                BIN FIXED ( 15 ) ,                    
+        10 STRIP_TEXT                     CHAR      ( 32756 ) VAR;              
+                                                                                
+ /* PARAMETER STRUCTURE FOR MALLOC         FUNCTIONS */                         
+ DCL 1 PARAM4MALLOC_STR             BASED,                                      
+     5 INOUT,                                                                   
+        10 MALLOC_ENTRYCODE               BIN FIXED ( 15 ) ,                    
+        10 MALLOC_SIZE                    BIN FIXED ( 31 )       ,              
+        10 MALLOC_PTR                     POINTER                ;              
+                                                                                
+ /* PARAMETER STRUCTURE FOR MFREE          FUNCTIONS */                         
+ DCL 1 PARAM4MFREE_STR              BASED,                                      
+     5 INOUT,                                                                   
+        10 MFREE_ENTRYCODE                BIN FIXED ( 15 ) ,                    
+        10 MFREE_PTR                      POINTER                ;              
+                                                                                
+ /*******************************************************************/          
+ /***  STRUKTUREN FUER VERKETTETE LISTEN                          ***/          
+ /*******************************************************************/          
+                                                                                
+ DCL 1 HLIST_STR BASED,                                                         
+       5 HLIST_NAME                   TYPE_LISTNAME_FIX,                        
+       5 MLIST_FIRST                  POINTER,                                  
+       5 MLIST_LAST                   POINTER,                                  
+       5 MLIST_CNT                    BIN FIXED ( 31 );                         
+                                                                                
+ DCL 1 MLIST_STR BASED,                                                         
+       5 MLIST_NAME                   TYPE_LISTNAME_FIX,                        
+       5 MLIST_PREV                   POINTER,                                  
+       5 MLIST_NEXT                   POINTER,                                  
+       5 SLIST_FIRST                  POINTER,                                  
+       5 SLIST_LAST                   POINTER,                                  
+       5 SLIST_CNT                    BIN FIXED ( 31 );                         
+                                                                                
+ DCL 1 SLIST_STR BASED,                                                         
+       5 SLIST_NAME                   TYPE_LISTNAME_FIX,                        
+       5 SLIST_PREV                   POINTER,                                  
+       5 SLIST_NEXT                   POINTER,                                  
+       5 SLIST_PDATA                  POINTER;                                  
